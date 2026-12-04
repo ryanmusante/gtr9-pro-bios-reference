@@ -1,6 +1,6 @@
 # Beelink GTR9 Pro — UEFI BIOS Setup Reference
 
-**Version 1.7.12** · [Changelog](CHANGELOG.md)
+**Version 1.8.1** · [Changelog](CHANGELOG.md)
 
 Every BIOS Setup option exposed by the Beelink GTR9 Pro (v2.2) UEFI firmware,
 decoded from the image.
@@ -9,7 +9,7 @@ decoded from the image.
 
 | File | Purpose |
 | --- | --- |
-| `GTR9Pro_BIOS_Settings.pdf` | The catalog, 46 pages, Letter |
+| `GTR9Pro_BIOS_Settings.pdf` | The catalog, 49 pages, Letter, tagged PDF/UA-1 |
 | `CHANGELOG.md` | Release history |
 
 ## Which revision do you have?
@@ -41,7 +41,7 @@ Beelink's download-folder note, only boards on a `GTRPR0X` image can flash it.
 
 ## Coverage
 
-7 form-sets, 186 forms, **1,010** settings, 46 pages.
+7 form-sets, 186 forms, **1,010** settings, 49 pages.
 
 | Chapter | Form-set | Forms | Settings |
 | --- | --- | ---: | ---: |
@@ -144,10 +144,13 @@ runtime.
   the Ryzen AI Max+ 395; the PRO variant has both fused off.
 - **`UMA Frame buffer Size`** defaults to `96G [0x18000]`, leaving ~31 GiB to
   the OS on a 128 GB unit; RADV and ROCm use GTT, so `512M [0x200]` restores
-  the pool without costing the iGPU.
-- **`IOMMU`** disabled measures ~6% higher iGPU memory read (234 vs. 221 GB/s,
-  community strix-halo-testing runs by lhl) at the cost of VFIO passthrough,
-  NPU access, DMA isolation and reliable suspend.
+  the pool without costing the iGPU. AMD's ROCm Strix Halo guide also
+  recommends a small BIOS reservation (e.g., 0.5 GB).
+- **`IOMMU`** off (`amd_iommu=off`) read iGPU memory ~6% faster in lhl's
+  community strix-halo-testing runs (memtest_vulkan; token generation ~2% or
+  less; `iommu=pt` gained nothing) at the cost of VFIO passthrough, NPU access,
+  DMA isolation and reliable suspend. Linux 7.4 lets the APU's GPU bypass the
+  enabled IOMMU (PerfOpt, where supported).
 - **`TjMax`** defaults to `0x5A` (90 °C), below AMD's 100 °C Tjmax rating for
   the 395.
 - **RAIDXpert2** enumerates up to 32 disks and 32 arrays. This board has no
@@ -157,5 +160,5 @@ runtime.
 ## Integrity (SHA-256)
 
 ```text
-e517723acbbe679cf65c17a1ab181e50ecae99106ccf3617238247a4ac014028  GTR9Pro_BIOS_Settings.pdf
+760815259878c3be05846f9b2ccc8cbed9eb220b955763095fa4991b5f18ced6  GTR9Pro_BIOS_Settings.pdf
 ```

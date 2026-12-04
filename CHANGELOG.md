@@ -2,6 +2,66 @@ Changelog
 =========
 
 
+1.8.1 - 2026-12-03
+------------------
+
+  - cbs: IOMMU -- 234 and 221 GB/s were the written and checked rates
+    of one memtest_vulkan run, not IOMMU off vs. on; the rationale now
+    cites lhl's amd_iommu=off result (iGPU reads ~6% faster, token
+    generation ~2% or less) and Linux 7.4, which lets the APU's GPU
+    bypass the enabled IOMMU (PerfOpt, where supported).
+  - cbs: Temperature Hysteresis = higher (1.7.12 said default on the
+    claim that the smallest deadband sheds heat soonest; it slows the
+    fan soonest). A wider deadband holds fan speed longer as the
+    temperature falls: more cooling, less fan hunting.
+  - cbs: UMA Frame buffer Size adds AMD's ROCm Strix Halo guide, which
+    also recommends a small BIOS reservation (e.g., 0.5 GB).
+  - cbs: Corrector Branch Predictor says what Enable turns on and to
+    keep it only if the workload benchmarks faster.
+  - setup: Boot mode select names the option as printed, LEGACY (CSM)
+    (was Legacy/CSM).
+  - pdf: the Aptio Setup opener reads "CPU configuration" (was "CPU");
+    the About band reads "Legend and conventions, plus the host profile
+    its recommendations assume."; the profile's IOMMU note reads "~6%
+    faster iGPU reads in pre-7.4 community runs", and its GTT figure
+    no longer splits between number and unit.
+  - pdf: a form no longer carries its last row alone onto the next
+    page (USB0 2.0 port enable now carries two).
+  - readme: version; IOMMU and UMA notes as above; SHA-256.
+  - changelog: 1.8.0 reads "scope note" and says Appendix A's tables
+    gain column headers.
+  - 372,101 -> 372,497 bytes; 49 pages. Tallies unchanged: 437
+    performance (5 CHANGE / 377 TUNE / 55 KEEP); 988 default.
+
+
+1.8.0 - 2026-12-03
+------------------
+
+  - pdf: new cover -- a full-bleed navy title page with the image of
+    record, the coverage figures and a version, author and source
+    block; the legend and platform profile move to page 2 (About this
+    reference). Catalog text unchanged.
+  - pdf: chapter openers -- a numbered navy band with the form-set, a
+    scope note and the chapter's forms, settings, defaults and marker
+    tallies; Appendix A opens the same way and its tables gain column
+    headers.
+  - pdf: contents open with a chapters-at-a-glance table; chapter
+    entries are numbered and dot leaders align.
+  - pdf: running heads name the chapter; footers right-align the page
+    number; form IDs print gray; a form that breaks across pages
+    repeats its title as a continued line; the 17 cross-references
+    link to their sibling form.
+  - pdf: tagged PDF/UA-1 (structure tree, row-header cells, link
+    descriptions, artifacts, en-US); veraPDF 1.30.4 UA-1 passes.
+    Bookmarks add About this reference and Contents (196).
+  - pdf: rationale bands share one height per line count; RAIDXpert2
+    forms sit slightly closer so the chapter ends on its second page.
+    46 -> 49 pages; 208,846 -> 372,101 bytes.
+  - readme: version, page count, PDF/UA-1 and SHA-256.
+  - Tallies: 437 performance (5 CHANGE / 377 TUNE / 55 KEEP); 988
+    default.
+
+
 1.7.12 - 2026-11-22
 -------------------
 
