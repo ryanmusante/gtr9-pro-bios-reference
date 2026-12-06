@@ -1,6 +1,6 @@
 # Beelink GTR9 Pro — UEFI BIOS Setup Reference
 
-**Version 1.8.1** · [Changelog](CHANGELOG.md)
+**Version 1.8.2** · [Changelog](CHANGELOG.md)
 
 Every BIOS Setup option exposed by the Beelink GTR9 Pro (v2.2) UEFI firmware,
 decoded from the image.
@@ -9,8 +9,9 @@ decoded from the image.
 
 | File | Purpose |
 | --- | --- |
-| `GTR9Pro_BIOS_Settings.pdf` | The catalog, 49 pages, Letter, tagged PDF/UA-1 |
+| `GTR9Pro_BIOS_Settings.pdf` | The catalog, 66 pages, Letter, searchable PDF |
 | `CHANGELOG.md` | Release history |
+| `LICENSE` | CC BY 4.0 terms and third-party material exclusions |
 
 ## Which revision do you have?
 
@@ -41,7 +42,7 @@ Beelink's download-folder note, only boards on a `GTRPR0X` image can flash it.
 
 ## Coverage
 
-7 form-sets, 186 forms, **1,010** settings, 49 pages.
+7 form-sets, 186 forms, **1,010** settings, 49 original catalog pages plus 17 supplement pages.
 
 | Chapter | Form-set | Forms | Settings |
 | --- | --- | ---: | ---: |
@@ -157,8 +158,30 @@ runtime.
   SATA ports, so it applies only with PBS `NVMe RAID mode` enabled (default
   Disabled); runtime fields are annotated.
 
+## Reference supplement
+
+| Appendix | Content | Page |
+| --- | --- | ---: |
+| B | Applicability, catalog accounting, evidence limitations | 50 |
+| C | Linked primary-source references | 51 |
+| D | Glossary and observed-configuration worksheet | 52 |
+| E | Linked hexadecimal form-ID index (186 forms) | 53 |
+| F | Linked alphabetical setting index (882 distinct spelling/page pairs) | 56 |
+
+The existing 49 pages retain their original layout and setting text. The
+supplement indexes 918 physically printed rows; identical names on one page
+are listed once. The original accessibility structure is retained, but new
+supplemental content has not been fully tagged or independently validated for
+PDF/UA conformance. No PDF/UA conformance claim is made for this release.
+The firmware images, module hashes and original build sources were not supplied;
+firmware-level verification and a complete typographic reflow remain outstanding.
+
 ## Integrity (SHA-256)
 
 ```text
-760815259878c3be05846f9b2ccc8cbed9eb220b955763095fa4991b5f18ced6  GTR9Pro_BIOS_Settings.pdf
+6502a97958a96b79ea6004a632a5595bd0df5312f41288de30a00f782c717b44  GTR9Pro_BIOS_Settings.pdf
 ```
+
+## License
+
+Original documentation and editorial material: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), to the extent the author holds the necessary rights. Third-party firmware, vendor-owned strings and trademarks are excluded. See [LICENSE](LICENSE).

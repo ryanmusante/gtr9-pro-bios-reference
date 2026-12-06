@@ -1,6 +1,38 @@
 Changelog
 =========
 
+1.8.2 - 2026-12-06
+------------------
+
+  - Preserve original 49 catalog pages and all 918 printed setting rows;
+    verified text equality except release and pagination fields.
+  - Darken secondary text, soften amber and green recommendation bands, add
+    column labels on continued catalog pages and persistent footer navigation.
+  - Add five appendices: hardware applicability and evidence limitations,
+    linked official sources, glossary and observed configuration worksheet,
+    186-entry hexadecimal form index, and 882-entry alphabetical setting index.
+  - Link all 17 duplicate-form cross-references to their printed counterparts.
+  - Preserve all 196 original bookmark destinations; add five bookmarks.
+  - Update cover, footers, document metadata, XMP license and README checksum.
+  - Retain CC BY 4.0 LICENSE, with third-party rights exclusions.
+  - Render all 66 pages in MuPDF and Poppler; 1,503 internal links and eight
+    external links; no invalid destinations or out-of-page text detected.
+  - Original accessibility structure retained; supplemental content is not
+    fully tagged. Remove the unverified PDF/UA-1 identification claim.
+  - Original firmware binaries and editable build source were not supplied.
+    Full reflow, independent firmware verification and accessibility certification
+    are not included in this release.
+
+
+
+Packaging update — 2026-12-06 (PDF remains 1.8.1)
+-------------------------------------------------
+
+  - Add CC BY 4.0 LICENSE for original documentation, with explicit
+    exclusions for third-party material.
+  - Add README license and archive inventory entries.
+  - Preserve the PDF byte-for-byte; its published SHA-256 is unchanged.
+
 
 1.8.1 - 2026-12-03
 ------------------
