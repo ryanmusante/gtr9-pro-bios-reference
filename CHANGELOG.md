@@ -2,6 +2,14 @@
 
 Releases are listed newest first. Each entry describes that edition of the reference. Earlier tuning advice, figures and accessibility statements are retained as release history. Use the current PDF and README for applicable guidance.
 
+## 1.10.3 - 2026-12-06
+
+- Audited the 918 inherited settings against Beelink’s GTRPRPI1001C image and compared GTRPR07. Corrected 14 catalog code/default discrepancies. Added the firmware input bounds for both password fields.
+- Revised 363 colored recommendation/explanation pairs and 11 category assignments. Explained linked controls, hidden questions, document coverage and operational limits.
+- Corrected the earlier six-module identity claim and release-specific C-state default. The README records the vendor archive, ROM and executable-module hashes.
+- Reviewed all 186 printed forms and both indexes. Added firmware comparison results and primary sources to the PDF.
+- Packaged the audited PDF with the license, README and changelog.
+
 ## 1.10.2 - 2026-12-06
 
 ### Changed
