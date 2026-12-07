@@ -1,17 +1,17 @@
 # Beelink GTR9 Pro — UEFI BIOS Setup Reference
 
-**Version 1.9.2 · December 6, 2026 · 67 pages**
+**Version 1.10.2 · December 6, 2026 · 92 pages**
 
-Look up a Setup label, its available values, and its compiled default for the Beelink GTR9 Pro v2.2 with a Ryzen AI Max+ 395. The catalog identifies settings by form name and hexadecimal ID, including menus that may be hidden on a particular machine. [Open the BIOS reference (PDF)](GTR9Pro_BIOS_Settings.pdf).
+Look up a firmware setting by menu name or form ID. Every setting has a colored line directly below its available options or numeric range. Read the recommended choice after the equals sign, followed by its explanation. The image of record is GTRPRPI1001C for the Beelink GTR9 Pro v2.2 with a Ryzen AI Max+ 395. [Open the BIOS reference (PDF)](GTR9Pro_BIOS_Settings.pdf).
 
 ## Find a setting
 
 | Starting point | Where to look |
 | --- | --- |
-| You know the menu or chapter | Linked contents, pp. 3–4 |
-| You have a hexadecimal form ID | Appendix E, pp. 53–55. Match the form-set as well as the ID. |
-| You know the label shown in Setup | Appendix F, pp. 56–66. Each printed occurrence has its own link. For a label repeated on the same page, 2/3 identifies the second of three rows. |
-| You want to compare the PDF with your system | Print the worksheet in Appendix D, p. 52, to record the values shown in Setup. Use the read-only Linux checks in Appendix G, p. 67. |
+| You know the menu or chapter | Open the [contents, p. 3](GTR9Pro_BIOS_Settings.pdf#page=3), or use the PDF bookmarks. |
+| You have a hexadecimal form ID | Open the [form index, p. 76](GTR9Pro_BIOS_Settings.pdf#page=76). Match the form-set as well as the ID. |
+| You know the label shown in Setup | Open the [setting index, p. 79](GTR9Pro_BIOS_Settings.pdf#page=79). It links to every printed occurrence, including repeated labels. |
+| You want to compare the PDF with your system | Record the values shown in Setup on the [worksheet, p. 75](GTR9Pro_BIOS_Settings.pdf#page=75). Compare them with the running system using the [read-only Linux checks, p. 92](GTR9Pro_BIOS_Settings.pdf#page=92). |
 
 ## Identify the hardware
 
@@ -25,56 +25,65 @@ The image of record is **GTRPRPI1001C** for the GTR9 Pro **v2.2**, an AMI Aptio 
 
 Check the installed BIOS version and board identification before using a row. Beelink lists **GTRPR07** specifically for the new-NIC v2.2 revision on the GTRPR0X branch. An Ethernet device is a useful cross-check. Firmware update eligibility depends on the vendor instructions for the exact installed revision and update package. [Beelink revision notes, item 29](https://www.bee-link.com/blogs/all/bios-update-summary-for-q1-2026).
 
-The supplied version 1.8.2 PDF is the source for the setting rows, form names, and default marks in this edition. Its SHA-256 is `6502a97958a96b79ea6004a632a5595bd0df5312f41288de30a00f782c717b44`, matching the digest in its README. The supplied source ZIP records revision `952534f76e5d02bbb36de93e7eaf2dbecc2d5673`.
+### Source editions
 
-The original author reports a SHA-256 match for six Setup-bearing modules across GTRPRPI1001C and GTRPR07. The release archive contains the resulting catalog. It omits the original firmware images, individual module digests and extraction/build inputs needed to repeat that comparison. Consult Appendix B, p. 50, for provenance and Appendix C, p. 51, for sources.
+| Edition | Role in this revision | PDF SHA-256 |
+| --- | --- | --- |
+| 1.10.1 | Source of all 918 recommended choices and explanations, and of the compact colored annotation style. | `d1691540a2ff5af6e76b27d08c28175ab26ef3d5d4033ebb0b7d35d4db874855` |
+| 1.10.0 | Corrected guidance and conditions for the installed equipment, workload and cooling goal. | `5543c09ba2054ae36cfcba3e27ad23acfd211859872b2211c01c521f7f785170` |
+| 1.9.2 | Supplied catalog, firmware values, marked defaults and corrected technical notes. Source archive revision `59d32a243aece9e4a2848eabd6f76798b834f5ed`. | `a5ea3efa04f92a26600df08e4e6c163e94e9abcbee98b47e115c9cc2499c7cb2` |
+| 1.8.2 | Earlier edition with a suggested choice at the start of each annotated row, often for the author’s CachyOS performance profile. The PDF matches the checksum in the supplied README. Source archive revision `952534f76e5d02bbb36de93e7eaf2dbecc2d5673`. | `6502a97958a96b79ea6004a632a5595bd0df5312f41288de30a00f782c717b44` |
+
+Version 1.10.0 checked all 347 earlier recommendations and revised 41, including power, current, voltage, thermal targets and protective features. Version 1.10.2 preserves the wording of all 918 choices and explanations from 1.10.1. It retains the original 347 classifications and applies the same key to the other 571 settings.
+
+The original author reports a SHA-256 match for six Setup-bearing modules across GTRPRPI1001C and GTRPR07. The release archive contains the resulting catalog. It omits the original firmware images, individual module digests and extraction/build inputs needed to repeat that comparison. Consult Appendix B for provenance and Appendix C for sources.
 
 ## Catalog coverage
 
-| Chapter | Form-set | First page | Forms | Logical settings | Printed rows |
-| --- | --- | ---: | ---: | ---: | ---: |
-| Aptio Setup | Setup | 5 | 35 | 161 | 161 |
-| AMD CBS | CbsSetupDxe | 12 | 51 | 318 | 318 |
-| AMD PBS | AmdPbsSetupDxe | 26 | 14 | 202 | 202 |
-| AMD Overclocking | AodDxe | 33 | 28 | 153 | 153 |
-| AMD PMF | AmdCpmPmfBoardDxe | 43 | 28 | 139 | 49 |
-| DASH/ASF | DashManagementDxe | 46 | 1 | 8 | 8 |
-| RAIDXpert2 | RAID | 47 | 29 | 29 | 27 |
-| **Total** | **7 form-sets** | | **186** | **1,010** | **918** |
+| Chapter | Form-set | Forms | Logical settings | Printed rows |
+| --- | --- | ---: | ---: | ---: |
+| Aptio Setup | Setup | 35 | 161 | 161 |
+| AMD CBS | CbsSetupDxe | 51 | 318 | 318 |
+| AMD PBS | AmdPbsSetupDxe | 14 | 202 | 202 |
+| AMD Overclocking | AodDxe | 28 | 153 | 153 |
+| AMD PMF | AmdCpmPmfBoardDxe | 28 | 139 | 49 |
+| DASH/ASF | DashManagementDxe | 1 | 8 | 8 |
+| RAIDXpert2 | RAID | 29 | 29 | 27 |
+| **Total** | **7 form-sets** | **186** | **1,010** | **918** |
 
-The total counts settings in each form, including repeated forms. The PDF prints **918 setting rows**. Seventeen additional forms point to a printed counterpart, accounting for the other 92 settings. The 15 repeated APTS State Index forms account for 90 settings. Two RAIDXpert2 forms account for the remaining two. The form index covers all 186 forms. The setting index links **all 918 printed occurrences**. There are 882 distinct label-and-page pairs. For the 25 pairs with more than one row, the index adds a position in printed order. For example, the eight Output Select rows on page 8 are numbered 1/8 through 8/8.
+The PDF prints 918 settings. Another 17 forms point to a matching table. The 15 repeated APTS State Index forms account for 90 additional setting occurrences. Two RAIDXpert2 forms account for the remaining two. The form index covers all 186 forms. The setting index links all 918 printed occurrences.
 
-Appendix A, p. 49, identifies shared-driver forms, including network-stack menus and four targets referenced by Setup. Action and confirmation dialogs, firmware update flows, and runtime-generated choices such as boot-device lists are outside the row count.
+Appendix A identifies seven network-driver forms and four driver menus referenced by Setup. Actions, confirmation dialogs, firmware update flows and runtime-generated choices such as boot-device lists are outside the row count.
 
 ## Read a catalog row
 
 | Field | How to read it |
 | --- | --- |
-| Setting and type | The name follows the firmware spelling. The type identifies a selection, a number, a text field or another input. Gray lines list submenu prompts and information fields. |
-| Encoded choice | Square brackets show a stored option code. Read the displayed value and its unit separately. On page 38, for example, the `1X` PBO scalar has code `[0x64]`. |
-| Numeric range | The row lists the minimum, maximum, increment and default where the source supplies them. Use the printed scale. Two fan PWM fields on page 24 have raw maxima of 101 and 102. |
-| Long selection list | Lists with 12 or more choices show the option count, endpoints and, where available, the default. |
-| Default marker | A blue square marks a compiled Standard Default. There are 988 marks across 1,010 logical settings and 896 across the 918 printed rows. A saved value, an `Auto` policy and a driver's active state may differ. |
-| Visibility | Firmware conditions, attached devices and operating mode determine which rows and runtime choices appear on the unit. |
+| **Setting** | Match the firmware spelling and form ID. The same label can appear more than once. |
+| **Type** | Identifies a selection, numeric input, text field, password, date or time. |
+| **Options or range** | Read the available values and stored codes. A blue square (■) marks the compiled Standard Default. Lists with 12 or more options are abbreviated. |
+| **Recommendation** | Every row gives its category, recommended choice and reason together in the values column. Read the stated condition before changing the setting. |
 
-Three cases need the live system to resolve them.
+### Color key
 
-- **Unknown connector.** On page 8, eight `Output Select` rows mark `Unknown Device [0x0]`. Other codes have the same label. Check the available outputs on the unit.
-- **Ambiguous unit.** On pages 21–22, the HID SPI speed fields reproduce `33HMz` and `22NMz`. Those strings alone do not establish a clock rate.
-- **RAID device range.** On page 48, three selectors place a square after an entire range. Verify the device identity and capacity in the live utility before acting on an array or disk.
+| Tag | What it tells you | Printed rows |
+| --- | --- | ---: |
+| **CHANGE** · red | A different value may suit the stated configuration. Read the choice and its conditions before deciding. | 5 |
+| **▲ TUNE** · amber | Select for the workload, thermal goal, installed device, site policy or personal preference. | 370 |
+| **● KEEP** · green | Retain the stated baseline or existing configuration, or read the value of a status or identity field. | 543 |
+| **Total** | All printed settings. | **918** |
 
-Appendix A, page 49, explains these conventions with examples from the catalog.
+For example, [Smart Fan Function (0x2737), p. 9](GTR9Pro_BIOS_Settings.pdf#page=9) lists the available modes for **CPU Smart Fan1 Mode**. Its amber note leads with **TUNE = Automatic Mode** and explains how the temperature curve controls the fan. **Manual PWM Setting** is a separate numeric row. Its fixed-duty value applies in Manual Mode and uses the displayed raw range of `0x0` through `0xFF`.
 
-### Editorial markers
+The catalog contains 896 printed default marks, or 988 across all 1,010 logical settings. A compiled default describes the reference image. Check Setup for the saved selection. For an Auto policy, inspect the active device or driver when the effective value matters.
 
-| Tag | Interpretation | Logical settings | Printed rows |
-| --- | --- | ---: | ---: |
-| **REVIEW** | Examine the workload and supporting evidence before deciding on a value. | 5 | 5 |
-| **TUNE** | A workload-specific control. Any comparison needs a measured baseline. | 377 | 287 |
-| **KEEP** | The editorial guidance favors keeping the documented default. | 55 | 55 |
-| **Total** | | **437** | **347** |
+### Reading firmware values
 
-An unmarked row has no performance commentary. It may still control boot, storage or security. Retain the original selection in the worksheet before testing a change.
+- **Stored codes.** The `1X` Precision Boost Overdrive scalar in form `0x104` has stored code `[0x64]`. The displayed multiplier gives the quantity.
+- **Raw fan scales.** In SMU Common Options (`0x7006`), `Medium Pwm` has a raw maximum of 101 and `High Pwm` has a raw maximum of 102. Read the scale of the individual field.
+- **Unknown connector.** AMI Graphic Output Protocol Policy (`0x274B`) contains eight `Output Select` rows. Several codes use the label `Unknown Device`. Check available outputs on the unit.
+- **Ambiguous units.** The HID SPI speed fields in SPI Configuration Options (`0x703C`) reproduce `33HMz` and `22NMz`. Their strings alone cannot establish a clock rate.
+- **RAID device range.** Three selectors in RAIDXpert2 place the square after an entire range. Verify the device identity and capacity in the live utility before acting on an array or disk.
 
 ### Platform notes
 
@@ -83,7 +92,7 @@ An unmarked row has no performance commentary. It may still control boot, storag
 - **Power and temperature.** The catalog lists `120W` as the compiled System Configuration default and exposes `140W` as a selectable profile. The original host notes record manual SPL and PPT controls with sustained, fast and slow limits of 85,000 mW, STAPM boost disabled under its override, and `TjMax` at `0x5A` (90 °C). AMD lists a configurable TDP of 45–120 W and a 100 °C maximum operating temperature for the 395. A manually entered power limit, an advertised system mode, and a processor specification describe different quantities. [AMD Ryzen AI Max+ 395 specifications](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html).
 - **Idle, PCIe and sleep.** CPU idle-state limits depend on the active driver. PCIe power behavior depends on firmware, the OS and both ends of the link. Appendix G lists the idle states exposed for CPU0 and the installed systemd sleep targets. A masked sleep target describes a system sleep path. Device runtime power management has its own controls.
 
-The PDF includes searchable text, chapter and form bookmarks, tagged headings and tables, and descriptive links. All 67 pages have tagged content. The audit checked the structure and reading order. Independent PDF/UA certification is outside the scope of those checks.
+The PDF includes searchable text, chapter and form bookmarks, and links to the setting index and Linux checks. It contains a PDF structure tree. Independent PDF/UA certification is outside the scope of this edition.
 
 ## Files
 
@@ -101,10 +110,10 @@ The license covers the author's original documentation, commentary and layout to
 From the directory containing this README and the PDF, run the following read-only check in fish. GNU `sha256sum` returns a nonzero exit status if the file is missing or the digest differs.
 
 ```fish
-printf '%s  %s\n' a5ea3efa04f92a26600df08e4e6c163e94e9abcbee98b47e115c9cc2499c7cb2 GTR9Pro_BIOS_Settings.pdf | sha256sum --check
+printf '%s  %s\n' 10a79c7e3a73a1eba6a3a87c778004ad82b98dc3cd81ba901ec0fae0c5ca7261 GTR9Pro_BIOS_Settings.pdf | sha256sum --check
 ```
 
-Expected output for version 1.9.2
+Expected output for version 1.10.2
 
 ```text
 GTR9Pro_BIOS_Settings.pdf: OK

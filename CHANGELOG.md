@@ -2,6 +2,33 @@
 
 Releases are listed newest first. Each entry describes that edition of the reference. Earlier tuning advice, figures and accessibility statements are retained as release history. Use the current PDF and README for applicable guidance.
 
+## 1.10.2 - 2026-12-06
+
+### Changed
+
+- Applied the compact color-coded recommendation line to all 918 printed settings. The line gives the category, choice and explanation immediately below the firmware options or range.
+- Preserved the 347 historical categories and classified the other 571 settings using the same key. The printed totals are 5 CHANGE, 370 TUNE and 543 KEEP. All 918 choices and explanations retain their 1.10.1 wording.
+- Returned the guidance previously housed in Appendix H to its corresponding catalog rows. Updated both indexes, the reader guide, page links and the PDF checksum for the revised pagination.
+
+## 1.10.1 - 2026-12-06
+
+### Changed
+
+- Restored the compact Setting, Type and Options/Values layout. On historically annotated rows, a colored note in the values column gives the category, recommended choice and reason together.
+- Restored CHANGE, TUNE and KEEP to their historical rows. The 347 printed annotations comprise 5 CHANGE, 287 TUNE and 55 KEEP entries. The recommendation text incorporates the technical corrections carried forward from 1.10.0.
+- Collected the 571 operating notes for unmarked settings in Appendix H. Each unmarked catalog name opens its note, and each note links back to that row. All 918 recommendations and explanations retain their 1.10.0 wording.
+- Rebuilt navigation for the revised pagination and updated the README’s linked page references and SHA-256.
+
+## 1.10.0 - 2026-12-06
+
+### Changed
+
+- Replaced the REVIEW, TUNE and KEEP bands and the unmarked-row convention with three fields on each of the 918 printed setting rows: Setting, Recommended and Explanation.
+- Put the available selections or numeric limits on a firmware-values line within the same row. Preserved the source’s option codes and compiled-default marks.
+- Checked all 347 earlier printed recommendations. Revised 41, including unvalidated power, current, voltage and thermal targets and advice affecting protective features. Stated the workload or cooling goal for performance targets.
+- Added operating guidance for the 571 previously unannotated settings, including actions that depend on the selected fan mode, installed hardware or boot method.
+- Revised the reader guide, chapter navigation and indexes for the new pagination. Repeated forms point to their corresponding tables. Updated the README and PDF checksum.
+
 ## 1.9.2 - 2026-12-06
 
 ### Fixed
