@@ -1,6 +1,39 @@
 # Changelog
 
-Releases are listed newest first. Each entry describes that edition of the reference. Earlier tuning advice, figures and accessibility statements are retained as release history. Use the current PDF and README for applicable guidance.
+## 1.11.1 - 2026-12-12
+
+- Clarified the date and time templates, conditional CPU fan defaults, USB slot count, hidden debug menu and Fast Boot storage behavior.
+- Specified the conditions that disable editing of the SVM, Opcache and DMA controls. Clarified the SEV-ES identifier limit and the GTRPR09 FIPS condition.
+- Identified the two repeated RAID forms in the historical count. Distinguished vendor ZIP dates from firmware build dates.
+- Added text alternatives for the default and category symbols, clarified repeated index links and grouped the Linux command blocks for assistive technology.
+- Made the package names, hashes, SoundWire changes and wrapped setting names searchable. Added a return path from individual pages and settings.
+- The standalone PDF and the PDF inside this release have the same SHA-256 digest. Both include the same content credentials.
+
+## 1.11.0 - 2026-12-12
+
+This is an independently revised edition of the [1.10.3 snapshot](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/a2280178c53c4e3e66c9a5034155dea067689d99). The version identifies this documentation package. Beelink firmware versions are separate.
+
+- Matched each of the 918 settings and 900 Standard Default marks to the GTRPRPI1001C English forms. Kept the original form IDs, page layout and seven chapters.
+- Revised 355 recommendations or explanations. Clarified blank options, CPU fan branches, UEFI and legacy boot lists, password privileges, trust recovery, device routing, power limits, storage and RAID.
+- Separated the 186 indexed forms from the 202 form declarations in the seven selected form-sets. Added a reference for contradictory labels, input bounds and help on page 66.
+- Verified three vendor archives and ROMs. Compared 17 PE32 sections per image and recorded the GTRPR09 differences on page 97. Replaced the empty firmware directory link.
+- Updated the read-only Linux checks and their interpretation. Rebuilt navigation, the worksheet and technical references.
+- Included a [searchable audit](GTR9Pro_Audit.html) covering the input lines, earlier recommendation text, question IDs, image comparisons and sources. Restored 12 missing release entries.
+- Preserved the complete license, attribution and third-party notice byte for byte.
+
+## How to read earlier entries
+
+The following records quote previous editions. Older values, benchmarks, extraction accounts, accessibility descriptions and tuning suggestions apply only to their historical context. Use the current [PDF](GTR9Pro_BIOS_Settings.pdf) and [README](README.md) for guidance. Earlier errors are annotated here and beside the affected releases.
+
+| Historical record | Reconciliation |
+| --- | --- |
+| 1.10.2 to 1.10.3 | Comparing the two PDFs reproduced 363 text changes, 11 category changes, 14 code or default changes and two added password bounds. |
+| 1.8.1 and 1.7.12 | The separate 1.8.1 packaging note is intentional. Four distinct 1.7.12 PDFs exist. The last accounts for the stated 208,846 bytes. |
+| 1.5.2 | The [106-page upload](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/9ceb8610b33700a6469f8efa958c21e28e15d5f6) matches its digest. A later [two-page upload](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/0a984d99777210b497e42e90be56e115690a4d52) retained the earlier digest. The supplied 1.10.3 PDF matched its own digest. |
+| 1.3.7 to 1.3.11 | Excluding the legend, the 1.3.7 table and 1.3.9–1.3.11 PDF contain 442 performance and 1,005 default marks. The 1.3.11 recount was incorrect. See the [1.4.1 correction](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/4b08eb837814da1661641e9c7e0375eb9d152381/CHANGELOG.md#L3-L20). |
+| 1.3.6 | The [21 June account](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/89b2f5f5d9cefc73f337acf76c0d2684109df397/CHANGELOG.md#L3-L30) reports 24 rows removed. The document has 1,021 settings. The [22 June account](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/cd16834e9007bd5b40cfb3b8d7385dae6405708f/CHANGELOG.md#L14-L17) only describes comment cleanup. Version 1.3.7 has 1,045 settings. |
+
+Recovered entries come from the [archived 1.4.0 changelog](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/c6072f9c7b7ba31555f25f795303dfe8a29ee24c/CHANGELOG.md). The audit lists all 45 snapshots examined. Release headings below retain their original dates.
 
 ## 1.10.3 - 2026-12-06
 
@@ -589,6 +622,8 @@ Releases are listed newest first. Each entry describes that edition of the refer
 
 ## 1.5.2 - 2026-06-24
 
+> **Audit note** The two-page upload under this number has a stale checksum. See the reconciliation above.
+
 ### Added
 
 - readme: revision guide and BIOS download link.
@@ -620,6 +655,88 @@ Releases are listed newest first. Each entry describes that edition of the refer
 - Remove 35 duplicate rows; distinct-hardware rows retained. 113 ->
   106 pages.
 
+## 1.3.11 - 2026-06-23
+
+> **Audit note** Superseded count. The corrected figures are 442 performance marks and 1,005 defaults. The text below preserves the mistaken recount.
+
+- Correct performance-marker total of record: the shipped PDF carries 446
+  performance markers (5 CHANGE / 398 TUNE / 43 KEEP), not the 442
+  (4 / 396 / 42) carried forward in 1.3.5, 1.3.7, and 1.3.9. Body and PDF
+  were already correct; only the prior changelog tallies were off.
+- Default markers reconcile to 1,004 (1,450 total markers minus 446
+  performance), superseding the 1,005 figure in 1.3.9.
+- PDF unchanged; SHA256 41abf78997ffea37e89a905ef5efbd458e13a2bb716cb1c8dfb7cb80a3d86da9.
+
+## 1.3.10 - 2026-06-23
+
+- Format changelog as Markdown lists: de-indent tab-led bullets to
+  column 0 so GitHub renders them as a list, not a code block.
+- PDF unchanged; SHA256 41abf78997ffea37e89a905ef5efbd458e13a2bb716cb1c8dfb7cb80a3d86da9.
+
+## 1.3.9 - 2026-06-23
+
+- Shade each marker line in its marker color: blue behind ◀ default,
+  red behind ◀ performance (1,005 blue, 442 settings-table rows red).
+- Legend lines in About This Document left unshaded.
+- Body content, totals, and firmware ordering unchanged.
+- SHA256 -> 41abf78997ffea37e89a905ef5efbd458e13a2bb716cb1c8dfb7cb80a3d86da9.
+
+## 1.3.8 - 2026-06-23
+
+- Fix corrupt document Word refused to open: remove three duplicate
+  w:styleId definitions (Heading1/2/3) from styles.xml; the surviving
+  definitions retain outlineLvl, so the table of contents still resolves.
+- Convert deliverable to PDF (table of contents and Page N of M fields
+  populated on export); drop the Word source.
+- Body content, totals, and firmware ordering unchanged.
+- SHA256 -> 9f20e029be8b16b9cb1d0550097b872e083f8b9d7ce878fd030ab5cda02e6166.
+
+## 1.3.7 - 2026-06-22
+
+> **Audit note** The table has 1,005 defaults. The larger count includes a mark outside the table.
+
+- Trim verbose front-matter prose; condense performance-source list.
+- Remove triplicated "record originals" caveat; keep one instance.
+- Rewrite README in GitHub style (badges, source/coverage tables).
+- Body unchanged: 149 tables, 1,045 rows, 1,006 default markers,
+  442 performance markers (4 CHANGE / 396 TUNE / 42 KEEP), 113 pages.
+
+## 1.3.6 - 2026-06-22
+
+> **Audit note** The original 21 June account follows the 22 June entry. Both describe version 1.3.6.
+
+- Remove orphan part word/_rels/comments.xml.rels. Body unchanged.
+
+### Earlier 1.3.6 entry from 21 June 2026
+
+Fixed
+
+- Removed 24 duplicate rows that did not represent distinct firmware settings.
+  Earlier passes retained these as faithful artifacts; they are redundant for
+  configuration and are now collapsed, first occurrence kept:
+  - Smart Fan Function (Form 0x2737): Fan1 and Fan2 each listed their curve
+    block (off/start/full-speed temp, start PWM, PWM slope) twice. Collapsed to
+    one block per fan; the four fans now have one control set each (-10).
+  - Trusted Computing (Form 0x271A): duplicate Security Device Support and
+    Pending operation rows; the TPM-group copies are kept (-2).
+  - Display Configurations (Form 0x10): repeated Adjust DP Caps; DP0's row is
+    kept as the reference (-4).
+  - View Physical Disk Properties (RAID Form 0x222): an 8-row block repeated
+    verbatim (-8).
+- Reconciled all settings totals against the document body:
+  - Total configurable settings: 1,045 -> 1,021.
+  - Aptio Setup form-set: 184 -> 172; AMD PBS: 206 -> 202; RAIDXpert2: 37 -> 29.
+  - Tier distribution: 4 CHANGE, 386 TUNE, 42 KEEP, 589 no-marker. Only TUNE
+    (396 -> 386) and no-marker (603 -> 589) changed; the removed rows were 10
+    TUNE and 14 unmarked.
+  - `◀ performance` markers: 442 -> 432.
+
+Notes
+- Rows that share a label but differ in content (growing Pstate/GOP/CacheTagSize
+  one-of lists, per-port controls) are distinct settings and were retained.
+- Document SHA256 updated in README to
+  3e40738731e360c294f5fa433bdb564b924f0ed7e66958a673e79245703fac94.
+
 ## 1.3.5 - 2026-06-19
 
 ### Removed
@@ -627,12 +744,41 @@ Releases are listed newest first. Each entry describes that edition of the refer
 - Drop performance marker from 603 rows with no performance
   dimension.
 
+## 1.3.4 - 2026-06-19
+
+- Add default markers to 18 Selection rows the IFR extraction missed.
+- Leave 8 platform-specific and 2 borderline rows unmarked.
+
+## 1.3.3 - 2026-06-19
+
+- Append default marker to 348 numeric rows that printed a default
+  inline but carried no marker.
+
+## 1.3.2 - 2026-06-19
+
+- Adjust marker colors: default royal blue (2563EB), performance red
+  (D50000); every pair now dE >= 31.
+
+## 1.3.1 - 2026-06-19
+
+- Standardize markers: default blue, performance red. Superseded by 1.3.2.
+
 ## 1.3.0 - 2026-06-19
 
 ### Changed
 
 - Render performance recommendations inline; three-column portrait
   layout.
+
+## 1.2.3 - 2026-06-19
+
+- Fix blank footer page numbers: cache PAGE/NUMPAGES with a dirty flag.
+- Normalize clause separator in 683 performance notes to an em-dash.
+- Drop vestigial empty comments part and its registration.
+
+## 1.2.2 - 2026-06-17
+
+- Fix two performance notes opening with the wrong single quote.
 
 ## 1.2.1 - 2026-06-17
 
