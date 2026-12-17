@@ -1,14 +1,40 @@
 # Beelink GTR9 Pro · UEFI BIOS Setup Reference
 
-**Version 1.11.1 · 12 December 2026 · 98 pages**
+**[Open the 100-page reference](GTR9Pro_BIOS_Settings.pdf)** · [Find a setting](#find-a-setting) · [Before making changes](#before-changing-a-value) · [Verify the PDF](#verify-the-pdf) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
-[Open the reference](GTR9Pro_BIOS_Settings.pdf) · [Search the audit](GTR9Pro_Audit.html) · [Release history](CHANGELOG.md) · [License](LICENSE)
+Version 1.11.3 · Revised 16 December 2026
 
-The catalog covers the **Ryzen AI Max+ 395, GTR9 Pro v2.2, RTL8127 Ethernet and GTRPRPI1001C**. It compares the GTRPR07 and GTRPR09 images. These files contain documentation only. No firmware, updater or executable from a vendor package is included.
+The **918 settings** in this reference come from **GTRPRPI1001C**. Match your board and installed BIOS first. A compiled default can differ from both the value saved in Setup and the value in use after startup. Pages [78](GTR9Pro_BIOS_Settings.pdf#page=78) and [97](GTR9Pro_BIOS_Settings.pdf#page=97) compare GTRPR07 and GTRPR09. The package contains documentation only.
 
-**Check the machine before using a default.** Compare its board, BIOS and Ethernet identifiers with [Beelink’s 395 directory](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS) and [Q1 notes, items 12 and 29](https://www.bee-link.com/blogs/all/bios-update-summary-for-q1-2026). Version 1 uses the Intel E610 branch. The 495 is a separate processor. The 1001C note names GTRPR05 and PI 1.0.0.1c, yet its heading includes 390 in the 395 directory. Confirm the exact serial number and permitted update path privately with Beelink. The comparisons below give no assurance that an image can be flashed on an individual unit.
+## Match the machine first
+
+| Check | Reference machine | If yours differs |
+| --- | --- | --- |
+| Product and processor | [GTR9 Pro](https://www.bee-link.com/products/beelink-gtr9-pro-amd-ryzen-ai-max-395) with Ryzen AI Max+ 395 | The 495 uses a different processor. Check the exact model. |
+| Board and Ethernet | v2.2 with Realtek RTL8127 | Version 1 uses Intel E610. Check [Beelink’s separate branches](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS). |
+| Installed BIOS | GTRPRPI1001C | For 07 or 09, read the [firmware comparison](#firmware-comparison) before using a default. For another image, verify its own forms. |
+
+On Linux, [page 98](GTR9Pro_BIOS_Settings.pdf#page=98) starts with read-only board, BIOS and Ethernet checks. If an identifier is missing or conflicts with the case label, confirm the serial number and permitted update path privately with [Beelink support](https://www.bee-link.com/pages/contact-us). Redact identifiers and boot arguments before sharing any output publicly.
+
+In the [`lspci -Dnnk -d ::0200` output](https://man.archlinux.org/man/lspci.8), look for the built-in Ethernet controller’s vendor and device IDs. The [PCI ID list](https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids) identifies `[10ec:8127]` as Realtek RTL8127 and `[8086:57b0]` as Intel E610-XT/E610-XT2. Other E610 variants have different IDs. An add-in adapter cannot identify the motherboard.
+
+**Firmware compatibility.** [Beelink’s Q1 notes](https://www.bee-link.com/blogs/all/bios-update-summary-for-q1-2026) identify GTRPR05 for the new network controller in item 12 and restrict GTRPR07 to the GTRPR0X family in item 29. The GTRPR09 folder also specifies GTRPR0X. If your installed BIOS reads `GTRPRPI1001C`, ask Beelink to confirm the permitted path before treating it as a GTRPR0X starting version. The archived 1001C note names GTRPR05 and PI 1.0.0.1c, yet its heading includes 390 in the 395 directory. A matching Ethernet controller or newer ZIP date cannot establish that an image is safe to flash.
+
+### Check the board in fish
+
+Run these read-only commands locally. Keep serial numbers and boot arguments private.
+
+```fish
+uname -r
+grep -H . /sys/class/dmi/id/{product_name,board_name,board_version,bios_version,bios_date}
+lspci -Dnnk -d ::0200
+```
+
+Treat a missing board revision or a mismatch as a reason to stop. Beelink’s folder names use both `GTRPROX` and `GTRPR0X`. Confirm the exact update path with support.
 
 ## Find a setting
+
+Download the PDF for offline use. Browse forms on pages 5–7, hexadecimal form IDs on pages 82–84 or names on pages 85–97. Match the chapter and form ID together. The same prompt can appear under different parent controls.
 
 | Task | Page |
 | --- | --- |
@@ -26,22 +52,86 @@ The catalog covers the **Ryzen AI Max+ 395, GTR9 Pro v2.2, RTL8127 Ethernet and 
 | Check driver menus and exclusions | [p. 77](GTR9Pro_BIOS_Settings.pdf#page=77) |
 | Identify the three images | [p. 78](GTR9Pro_BIOS_Settings.pdf#page=78) |
 | Open the technical sources | [p. 79](GTR9Pro_BIOS_Settings.pdf#page=79) |
-| Print a configuration worksheet | [p. 81](GTR9Pro_BIOS_Settings.pdf#page=81) |
+| Compare the two fan startup defaults | [p. 81](GTR9Pro_BIOS_Settings.pdf#page=81) |
 | Look up a hexadecimal form ID | [p. 82](GTR9Pro_BIOS_Settings.pdf#page=82) |
 | Look up a setting alphabetically | [p. 85](GTR9Pro_BIOS_Settings.pdf#page=85) |
 | Read GTRPR09 changes | [p. 97](GTR9Pro_BIOS_Settings.pdf#page=97) |
 | Run read-only Linux checks in fish | [p. 98](GTR9Pro_BIOS_Settings.pdf#page=98) |
+| Compare CPU idle readings and identify the selected suspend mode | [p. 99](GTR9Pro_BIOS_Settings.pdf#page=99) |
+| Distinguish a rejected bootloader from a BitLocker or LUKS2 unlock request | [p. 100](GTR9Pro_BIOS_Settings.pdf#page=100) |
 
 ## Interpret the catalog
 
+For the terminology on [page 80](GTR9Pro_BIOS_Settings.pdf#page=80), see the [UEFI 2.11 contents](https://uefi.org/specs/UEFI/2.11/). Chapter 32 covers Secure Boot. Section 33.2.5 explains form sets, questions, options and defaults.
+
 - A **blue square** marks the compiled Standard Default for 1001C. Saved values, runtime slots and live device identity require local checks. Date and time defaults are templates.
 - **CHANGE** describes a conditional alternative. **▲ TUNE** depends on hardware, workload or policy. **● KEEP** preserves a working baseline or identifies an observation.
-- An input maximum is a field bound. It cannot establish safe voltage, current, temperature or clock limits. AMD’s [processor limits](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html) and Beelink’s [system profiles](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9-pro-TFn) describe different quantities.
-- The 918 printed entries contain 552 KEEP, 361 TUNE and 5 CHANGE notes. All 900 marked entries and 18 unmarked entries were checked. The audit maps the rows to 984 question declarations, including conditional copies.
-- The two form indexes cover 186 of 202 forms in seven selected English form-sets. The earlier 1,010 count adds 90 PMF entries and the repeated RAID selectors in forms 0x211 and 0x320. The audit also inventories the 16 forms outside the indexes and all seven input types, counting checkboxes separately.
-- Preserve a working boot and storage configuration. Test independent disk recovery before changing keys or TPM policy. Verify a restorable data backup before changing an array.
+- The 918 printed entries contain 552 KEEP, 361 TUNE and 5 CHANGE notes. The 900 marked rows and 18 unmarked rows represent 984 question declarations, including conditional copies. [Page 78](GTR9Pro_BIOS_Settings.pdf#page=78) identifies the unmarked fields and explains the earlier comparison.
+- The two form indexes cover 186 of 202 forms in seven selected English form-sets. Sixteen forms fall outside the indexes. The earlier count of 1,010 adds 90 PMF entries and the repeated RAID selectors in forms 0x211 and 0x320.
+- The printed rows use six types. They include 659 selections, 241 numeric fields, 14 text fields, two passwords, one date and one time. The [1.11.1 extraction](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/427d10061d1fd48dfbab573d04f07697d919a900) counts checkboxes as a seventh type. [Page 77](GTR9Pro_BIOS_Settings.pdf#page=77) explains which controls appear in notes.
+
+## Before changing a value
+
+Check the parent mode, current value and recovery method first. The [fan control example](GTR9Pro_BIOS_Settings.pdf#page=81) shows why two identical prompts can have different defaults. After a restart, compare the active value with the original setting.
+
+If a boot or disk setting is involved, [page 100](GTR9Pro_BIOS_Settings.pdf#page=100) explains which recovery method applies. A BitLocker key ID helps you [locate the matching recovery key](https://support.microsoft.com/en-us/windows/security/encryption/find-your-bitlocker-recovery-key). Knowing the ID alone cannot unlock the volume.
+
+| Area | What to verify |
+| --- | --- |
+| Boot and disk access | Test an independent unlock method and trusted recovery media first. [Clearing the TPM](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/initialize-and-configure-ownership-of-the-tpm) can remove protected keys. [Restoring factory Secure Boot keys](https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-troubleshooting-guide) can remove trust in a newer bootloader. For LUKS2, check your [alternative unlock methods](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html). |
+| Storage | Preserve the installed NVMe mode. Enabling [AMD NVMe RAID](https://drivers.amd.com/relnotes/amd%20raid%20user%20guide%20-%2053987_3.31%20apr%202024.pdf#page=95) affects all connected NVMe drives. Confirm boot-driver support, disk identities and a restorable backup. AMD lists [RAID 0 and 1 for the 395](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-ai-max-series/amd-ryzen-ai-max-plus-395.html) even though the shared menu offers more levels. |
+| CPU fans | In Automatic Mode, [Beelink](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9pro) recommends a **Fan start PWM of at least 65 decimal** and illustrates 100. The 1001C form also has a conditional value of 70. Confirm the active branch on [page 10](GTR9Pro_BIOS_Settings.pdf#page=10) and verify that both fans start reliably. |
+| Power | [AMD](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html) lists 55 W default TDP and a 45–120 W configurable range. [Beelink](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9-pro-TFn) describes Balance at 120 W and Performance up to 140 W. Neither a profile rating nor a field maximum establishes safe manual voltage, current, power, temperature or clock limits. |
+
+**Read the units before comparing limits.** On [pages 34–35](GTR9Pro_BIOS_Settings.pdf#page=34), the system profile uses watts, the sustained power limit (SPL) and package power tracking (PPT) limits use milliwatts, and the slow PPT time constant uses seconds. Leave **SPL Control** and **PPT Control** on Auto unless Beelink has validated overrides for your unit. The 1001C form marks a 90 °C threshold. AMD’s 100 °C maximum operating temperature is a separate processor specification. [AMD warns](https://docs.amd.com/r/en-US/68886-ryzen-master-user-guide/Warning) that operation outside specifications can damage hardware and corrupt data.
+
+**Check the form before interpreting a code.** In System Configuration, both 28W and Auto use `0xF`. The [compiled default](GTR9Pro_BIOS_Settings.pdf#page=34) is 120W (`0x3`). Check the displayed profile and its parent ECO Mode. In the [firmware rollback controls](GTR9Pro_BIOS_Settings.pdf#page=39), SPL means security patch level. Changing those settings can permanently restrict the firmware revisions the CPU accepts.
+
+### Read a manual timing without applying it
+
+The two `Tcl Ctrl` selectors default to Auto. The manual CAS latency fields have different starting values.
+
+| Form | Compiled manual value | Where to look |
+| --- | --- | --- |
+| AMD CBS | `0x8` (8) | [Selector on p. 23](GTR9Pro_BIOS_Settings.pdf#page=23) and [value on p. 24](GTR9Pro_BIOS_Settings.pdf#page=24) |
+| AMD Overclocking | `0x16` (22) | [Selector and value on p. 56](GTR9Pro_BIOS_Settings.pdf#page=56) |
+
+Leave both selectors on Auto to retain trained timing. Neither manual value establishes the active latency. See [AMD’s DRAM timing definitions](https://docs.amd.com/r/en-US/68886-ryzen-master-user-guide/DRAM-Timing-Configuration).
+
+## Interpret the Linux checks
+
+Run the final block on [page 98](GTR9Pro_BIOS_Settings.pdf#page=98) twice during the same boot. The worked example on [page 99](GTR9Pro_BIOS_Settings.pdf#page=99) uses a ten-second interval. Compare the same CPU, idle driver and state. CPU idle counters alone cannot establish whether the computer entered system suspend.
+
+- Compare product, board, firmware and Ethernet IDs together. A loaded driver alone cannot confirm firmware compatibility.
+- The [AMDGPU counters](https://docs.kernel.org/gpu/amdgpu/driver-misc.html) report VRAM and GTT in bytes. Adding them can overstate usable physical memory. The [512M example on page 31](GTR9Pro_BIOS_Settings.pdf#page=31) assumes the workload can use shared memory.
+- [AMD’s RDNA 3.5 guide](https://rocm.docs.amd.com/en/latest/reference/system-optimization/rdna3-5.html) lists Linux 6.18.4 or later for gfx1151 outside its named Ubuntu branches. The compatibility table covers AMD’s prebuilt ROCm binaries. AMD also lists Arch Linux 2026.02.01 among distributions with the required fixes in their own packages. On CachyOS, check `uname -r`, the ROCm package source and the runtime version separately.
+- In [Linux sleep states](https://docs.kernel.org/admin-guide/pm/sleep-states.html), the presence of `deep` indicates suspend-to-RAM support. On ACPI systems this is S3. In `[s2idle] deep`, suspend-to-idle is selected. Check the [systemd targets](https://www.freedesktop.org/software/systemd/man/latest/systemd.special.html) separately. A [masked unit](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html) blocks activation through that path.
+- For [CPU idle](https://docs.kernel.org/admin-guide/pm/cpuidle.html), `disable=1` excludes a state on the CPU being inspected. The kernel [increments `usage`](https://codebrowser.dev/linux/linux/drivers/cpuidle/cpuidle.c.html#307) for the state the driver reports entering successfully. Its `time` counter estimates cumulative residency in microseconds. Actual hardware residency may differ. If entry fails, the kernel increments [`rejected`](https://codebrowser.dev/linux/linux/drivers/cpuidle/cpuidle.c.html#338) for the requested state.
+- The [IOMMU group interface](https://github.com/torvalds/linux/blob/master/Documentation/ABI/testing/sysfs-kernel-iommu_groups) describes the default domain. `identity` bypasses DMA translation, `DMA` translates addresses and `DMA-FQ` batches invalidations. A group type alone cannot verify [VFIO isolation](https://docs.kernel.org/driver-api/vfio.html) or an active [XDNA](https://docs.kernel.org/accel/amdxdna/amdnpu.html) workload.
+- For the PMF tables on pages 68–70, compare the [function numbers](https://github.com/torvalds/linux/blob/master/drivers/platform/x86/amd/pmf/pmf.h), [heartbeat handling](https://github.com/torvalds/linux/blob/master/drivers/platform/x86/amd/pmf/acpi.c) and [power profiles](https://github.com/torvalds/linux/blob/master/drivers/platform/x86/amd/pmf/sps.c) with your installed kernel. A compiled field does not prove firmware implements a particular function.
+
+### Compare two CPU0 readings
+
+Run this block on an otherwise steady system. A missing path can mean that the kernel or driver does not expose the counter.
+
+```fish
+for sample in 1 2
+    date --iso-8601=seconds
+    cat /sys/devices/system/cpu/cpuidle/current_driver
+    for state in /sys/devices/system/cpu/cpu0/cpuidle/state*
+        grep -H . $state/{name,disable,usage,rejected,time}
+    end
+    if test $sample -eq 1
+        sleep 10
+    end
+end
+```
+
+The pause is ten seconds. Reading the files adds a small amount of time. In the [worked example](GTR9Pro_BIOS_Settings.pdf#page=99), the observed interval is exactly ten seconds. The increase of 1,500,000 microseconds is 1.5 seconds, or 15% of that interval for the selected state on CPU0.
 
 ## Firmware comparison
+
+The [1.11.1 records](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/427d10061d1fd48dfbab573d04f07697d919a900) document the earlier firmware extraction. The 918 setting names, input types and option strings match the entries on the corresponding catalog pages. The six package and ROM digests and the 24 driver digest entries below match those records. The [archived extraction and row index](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/427d10061d1fd48dfbab573d04f07697d919a900/GTR9Pro_Audit.html) provide the underlying comparison. This documentation review did not download, extract or flash firmware. Beelink may change its listings.
 
 | Image | Global C-state Control | Other differences |
 | --- | --- | --- |
@@ -53,28 +143,32 @@ On 07 and 09, CBS suppresses Global C-state Control unless question 0x700B equal
 
 ### Vendor packages and ROMs
 
-The [RTL8127 directory](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/) contains the three packages checked. Each extracted ROM is 33,554,432 bytes. Folder spellings are reproduced in the URLs. The SHA-256 values below identify the retrieved copies. They are locally computed digests, separate from vendor signatures.
+On 16 December 2026 the [RTL8127 directory](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/) listed GTRPR05 as the original version alongside the three packages compared below. Open the individual folder to read **Last change** for the ZIP. The folders showed 11 December 2026 while the ZIP files retained their earlier dates.
 
-**[GTRPRPI1001C](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/GTR9-Version2-GTRPRPl1001C-Note-secure-boot-update-AMD-AGESA-only-GTRPROX-can-flash) · 26 May 2026**
+The GTRPR07 and GTRPR09 archive names contain `WinFlash`, but their accompanying PDF filenames mention USB. Confirm the procedure with Beelink for the installed BIOS and exact board before choosing an update method.
+
+Each extracted ROM in the earlier comparison was 33,554,432 bytes. The tables give the archive names and the ROM paths inside them. The URLs preserve Beelink’s folder spellings. The vendor labels rounded sizes in MB. The archived extraction records 10,419,356 bytes for 1001C, 10,990,217 for 07 and 12,790,893 for 09. The digests identify those copies. They cannot authenticate a firmware image.
+
+**[GTRPRPI1001C](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/GTR9-Version2-GTRPRPl1001C-Note-secure-boot-update-AMD-AGESA-only-GTRPROX-can-flash) · 26 May 2026 · ZIP 9.94 MB**
 
 | File | SHA-256 |
 | --- | --- |
 | `GTRPRPI1001C(1).zip` | `e058414bea2fb4d0dcbe2e5c54914e81c5d528ccf2c86a6c4ad26cde75b732cd` |
 | `GTRPRPI1001C.rom` | `9efad0c1cfb257c01efdf8eab09933fee7e5190411c3599fa195dd8df5bc3ff1` |
 
-**[GTRPR07](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/GTR9-Version2-GTRPR07_Note-code-update-only-GTRPR0X-can-flash) · 16 April 2026**
+**[GTRPR07](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/GTR9-Version2-GTRPR07_Note-code-update-only-GTRPR0X-can-flash) · 16 April 2026 · ZIP 10.48 MB**
 
 | File | SHA-256 |
 | --- | --- |
 | `GTRPR07_WinFlash.zip` | `d49c14d3e7f055a7041d1a3bb68dca620014071097a1c25220f24d813f93dc6d` |
-| `GTRPR07.rom` | `3aa361ed51ed9c480388406247d403cdb2179630ffe829cbfa3365f84553f610` |
+| `GTRPR07_WinFlash/GTRPR07.rom` | `3aa361ed51ed9c480388406247d403cdb2179630ffe829cbfa3365f84553f610` |
 
-**[GTRPR09](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/GTR9-Version2-GTRPR09--update-AGESA--update-only-GTRPR0X-can-flash) · 5 November 2026**
+**[GTRPR09](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/GTR9-Version2-GTRPR09--update-AGESA--update-only-GTRPR0X-can-flash) · 5 November 2026 · ZIP 12.2 MB**
 
 | File | SHA-256 |
 | --- | --- |
 | `GTRPR09_WinFlash.zip` | `4b1eb1c92fba4a324b397ed1b2fa7bf2e65e587d396650a7a4e56a9fd6497bf5` |
-| `GTRPR09.rom` | `76fc981a8b9f590d9bdb0e6db6311f740e9c6a5b1c5b312d364e410bac799520` |
+| `GTRPR09_WinFlash/GTRPR09.rom` | `76fc981a8b9f590d9bdb0e6db6311f740e9c6a5b1c5b312d364e410bac799520` |
 
 ### Driver evidence
 
@@ -82,7 +176,7 @@ The [RTL8127 directory](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GT
 
 Between 1001C and 07, 13 of the 17 PE32 bodies match. Of the six principal non-RAID drivers only PMF and DASH are identical. Between 1001C and 09, 10 of the 17 bodies match. Both RAID bodies are identical across all three images. UEFIExtract reported AMD PSP directory and checksum warnings. These comparisons establish the selected form contents and payload identity only. Whole-image validity and firmware authenticity remain unverified.
 
-The [audit](GTR9Pro_Audit.html) lists every driver GUID and the three corresponding hashes. The eight drivers historically listed in this file are reproduced below.
+The tables below compare the same eight drivers across all three images. Match the driver name and firmware revision before comparing digests.
 
 #### GTRPRPI1001C executable section bodies
 
@@ -123,12 +217,12 @@ The [audit](GTR9Pro_Audit.html) lists every driver GUID and the three correspond
 | AmdRaid | `32a65ea04a65cd0aaaf088ad9e9bc24a1b476105109090becb2c2ed20f3f7c22` |
 | Raid | `32a65ea04a65cd0aaaf088ad9e9bc24a1b476105109090becb2c2ed20f3f7c22` |
 
-## Verify the extracted PDF
+## Verify the PDF
 
-Run this command in fish from the extracted folder. The separately downloaded PDF has the same digest under its versioned filename.
+Run this command in fish from the folder containing the revised PDF.
 
 ```fish
-printf '%s  %s\n' 5b347eb799130c38733895d0a53fda61737b5d1a39195adcca96bd0a877061ba GTR9Pro_BIOS_Settings.pdf | sha256sum --check
+printf '%s  %s\n' c09b6242353e85d4c5eaeb788e01cc0786457577cbc4ea24b0f7f06471db47b9 GTR9Pro_BIOS_Settings.pdf | sha256sum --check
 ```
 
 Expected output
@@ -137,8 +231,8 @@ Expected output
 GTR9Pro_BIOS_Settings.pdf: OK
 ```
 
-Open the audit HTML in a browser for local search. The records are embedded. Only following a source link needs a network connection. Page 98 of the PDF uses fish, GNU utilities, pciutils, systemd and bootctl. The audit includes tests and limitations.
+Page 98 uses fish, GNU utilities, pciutils, systemd and bootctl. The checksum verifies the PDF against this README. Obtain the expected digest through a trusted channel if you need independent assurance.
 
 ## Attribution
 
-Based on [ryanmusante’s original catalog, version 1.10.3](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/a2280178c53c4e3e66c9a5034155dea067689d99). Version 1.11.1 is an independent documentation revision. Corrections are described in the [changelog](CHANGELOG.md). The original documentation and this revision are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent applicable. See [LICENSE](LICENSE) for the complete terms and third-party exclusions.
+Based on [ryanmusante’s original catalog, version 1.10.3](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/a2280178c53c4e3e66c9a5034155dea067689d99). This independent revision updates [version 1.11.1](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/427d10061d1fd48dfbab573d04f07697d919a900). The original PDF’s Content Credentials apply only to that source file. This derivative has no attached credentials. Corrections are described in the [changelog](CHANGELOG.md). The original documentation and this revision are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) to the extent applicable. See [LICENSE](LICENSE) for the complete terms and third-party exclusions.
