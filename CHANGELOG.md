@@ -1,9 +1,41 @@
 # Changelog
 
+All notable changes to this project are documented in this file.
 This changelog follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
 The Beelink GTR9 Pro reference and the BIOS use separate version numbers.
 
-## 1.11.3 - 2026-12-16
+## [Unreleased]
+
+## [1.12.0] - 2026-12-26
+
+### Added
+
+- Added the solid diamond glyph (`◆`) to `CHANGE` in the Reader Guide legend on [page 2](GTR9Pro_BIOS_Settings.pdf#page=2) and all five `CHANGE` catalog rows on pages [31](GTR9Pro_BIOS_Settings.pdf#page=31), [60](GTR9Pro_BIOS_Settings.pdf#page=60) and [61](GTR9Pro_BIOS_Settings.pdf#page=61) (with PDF/UA-1 `<Span Alt="CHANGE">` tagging matching `▲ TUNE` and `● KEEP`) so every recommendation tier pairs color with a distinct geometric symbol.
+- Added Beelink’s [AC power-loss recovery guide](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9-pro) as a zebra-shaded, tagged, clickable 17th source entry in Appendix C on [page 79](GTR9Pro_BIOS_Settings.pdf#page=79) and linked `Ac Power Loss Options` on [page 33](GTR9Pro_BIOS_Settings.pdf#page=33) from [README.md](README.md).
+- Recorded vendor **AGESA 1.0.0.2b** attribution for `GTRPR09` (from Beelink’s `GTR9---GTRPR09--Upgrade-AGESA-to-1_0_0_2b-Use-USB-to-flash-BIOS-.pdf`) and `GTRP112` `RDSEED` applicability (`GTRP1XX` Intel E610 boards only) on [page 78](GTR9Pro_BIOS_Settings.pdf#page=78) (synchronizing both visible text and PDF/UA-1 `<Link>` `/Alt` metadata) and in [README.md](README.md).
+- Added mainline NIC driver context (`r8169` on Linux 6.16+/6.18+/7.4 for `10ec:8127`; `ixgbe` on Linux 6.14+ for `8086:57b0`), `mem_info_vis_vram_total` and `/sys/module/ttm/parameters/pages_limit` inspection on [page 98](GTR9Pro_BIOS_Settings.pdf#page=98), and `systemd-pcrlock` plus Microsoft `SecureBootRecovery.efi` (KB5085046) recovery guidance on [page 100](GTR9Pro_BIOS_Settings.pdf#page=100).
+- Added `## [Unreleased]`, bracketed Keep a Changelog 1.1.0 release headings across all historical entries and verified commit comparison links at the footer of this file.
+
+### Changed
+
+- Linearized [GTR9Pro_BIOS_Settings.pdf](GTR9Pro_BIOS_Settings.pdf) (`qpdf --linearize`, Fast Web View `PDF 1.7`, ISO 14289-1 `PDF/UA-1` `106/106` veraPDF rules passed) and updated `sha256sum --check --strict -` verification in [README.md](README.md).
+- Unified first-party authorship (`Ryan Musante`) and host phrasing across [README.md](README.md), [page 1](GTR9Pro_BIOS_Settings.pdf#page=1), [page 2](GTR9Pro_BIOS_Settings.pdf#page=2), [page 79](GTR9Pro_BIOS_Settings.pdf#page=79) and PDF XMP/`Info` metadata, and cross-referenced the current `7.312.0` CachyOS GTR9 Pro workstation suite (`ry-install`, `ry-verify`, `cachyos-tuning-audit`) alongside historical `1.10.3` observations.
+- Replaced volatile `codebrowser.dev` line anchors and mutable `torvalds/linux` `master` links in [README.md](README.md) and [page 80](GTR9Pro_BIOS_Settings.pdf#page=80) with immutable Linux `v7.4` tag permalinks (`cpuidle.c#L313` for `usage` and `#L352` for `rejected`), and noted [UEFITool 0.40.0](https://github.com/LongSoft/UEFITool/releases/tag/0.40.0) superseding `UEFIExtract A77`.
+- Hardened 100% of PDF text contrast across both white and pastel callout/row surfaces to WCAG 2.2 AAA (`>= 7.06:1`), raised structural thin-rule divider contrast to WCAG 2.2 SC 1.4.11 (`#738492`, `3.76:1` on white), raised the `6.79pt` table-header floor to `7.5pt`, applied uniform `0.85 Tc` character tracking across all uppercase section eyebrows, and packaged the archive with standard POSIX permissions (`0755`/`0644`).
+
+### Removed
+
+- Removed duplicate embedded font subsets (`PRBNAA+LiberationSans-Bold` and `PRBNBA+LiberationSans`) so all 100 pages share three unified font subsets (`LiberationSans-Bold`, `LiberationSans` and `LiberationMono`).
+- Removed the non-standard 18-line top preamble from [LICENSE](LICENSE) (relocating third-party firmware, setup-string and trademark exclusions to [README.md](README.md)) so GitHub’s SPDX license detector classifies the repository cleanly as `CC-BY-4.0`.
+- Removed artificial inter-letter ASCII spaces from eyebrow headings (`NAVIGATION`, `CHAPTER 01`–`07`, `APPENDIX E`–`I`) and replaced unredacted `cat /proc/cmdline` on [page 98](GTR9Pro_BIOS_Settings.pdf#page=98) with an inline Fish `UUID`/`PARTUUID`/`luks` redaction pipeline.
+
+### Fixed
+
+- Restored all **14** dropped `²` glyphs (`I²C`, previously rendered as `I C`) across pages [31](GTR9Pro_BIOS_Settings.pdf#page=31), [32](GTR9Pro_BIOS_Settings.pdf#page=32), [46](GTR9Pro_BIOS_Settings.pdf#page=46), [51](GTR9Pro_BIOS_Settings.pdf#page=51), [53](GTR9Pro_BIOS_Settings.pdf#page=53) and [54](GTR9Pro_BIOS_Settings.pdf#page=54), and restored the dropped `×` multiplication sign in `200 × 10 ms = 2 s` (`Time for Blank Screen (10ms)`) on [page 54](GTR9Pro_BIOS_Settings.pdf#page=54).
+- Widened two-column index `/Link` hitboxes across pages [5–7](GTR9Pro_BIOS_Settings.pdf#page=5) and [82–97](GTR9Pro_BIOS_Settings.pdf#page=82) so right-aligned two-digit page numbers (`11`) sit completely inside their clickable bounds.
+- Fixed the terminology link in [README.md](README.md) (`#page=80` → `#page=81`) so it targets Appendix D (*Glossary and fan control example*) rather than Appendix C, and added glossary and AC power-loss discovery rows directly to *Find a setting*.
+
+## [1.11.3] - 2026-12-16
 
 ### Changed
 
@@ -24,7 +56,9 @@ The Beelink GTR9 Pro reference and the BIOS use separate version numbers.
 - Reconciled the 918 setting records and 30 digest entries with the [archived records](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/427d10061d1fd48dfbab573d04f07697d919a900). The document remains at 100 pages. Hardware behavior and firmware signatures require separate verification.
 - Flagged the superseded System Configuration and SM3_256 codes in the 1.6.5 record. Explained the punctuation retained in the current RAID form title.
 
-## Expanded reference 1.11.2 - 2026-12-16
+## [1.11.2-r2] - 2026-12-16
+
+Expanded 100-page edition of release 1.11.2.
 
 ### Added
 
@@ -41,7 +75,7 @@ The Beelink GTR9 Pro reference and the BIOS use separate version numbers.
 - Clarified watts, milliwatts and seconds on pages 34–35. Distinguished the 90 °C firmware threshold from AMD’s 100 °C processor limit.
 - Explained why the catalog shows six field types while the extraction counts seven. Checked all 918 entries and 30 firmware and driver digests against the 1.11.1 records.
 
-## 1.11.2 - 2026-12-15
+## [1.11.2] - 2026-12-15
 
 ### Added
 
@@ -63,7 +97,7 @@ The Beelink GTR9 Pro reference and the BIOS use separate version numbers.
 - Improved contrast for all five CHANGE labels on pages 31, 60 and 61 and restored spacing in crowded rows.
 - Reordered opening bookmarks and restored the title, author and accessibility metadata.
 
-## 1.11.1 - 2026-12-12
+## [1.11.1] - 2026-12-12
 
 ### Added
 
@@ -80,7 +114,7 @@ The Beelink GTR9 Pro reference and the BIOS use separate version numbers.
 - Identified the two repeated RAID forms in historical counts.
 - Made package names, hashes, SoundWire changes and wrapped setting names searchable.
 
-## 1.11.0 - 2026-12-12
+## [1.11.0] - 2026-12-12
 
 This independent revision used the [1.10.3 snapshot](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/a2280178c53c4e3e66c9a5034155dea067689d99).
 
@@ -100,7 +134,7 @@ This independent revision used the [1.10.3 snapshot](https://github.com/ryanmusa
 
 - Replaced the empty firmware directory link.
 
-## 1.10.3 - 2026-12-06
+## [1.10.3] - 2026-12-06
 
 Earlier tuning advice and measurements describe historical systems. Use the current [PDF](GTR9Pro_BIOS_Settings.pdf) and [README](README.md) before changing settings.
 
@@ -117,21 +151,21 @@ Earlier tuning advice and measurements describe historical systems. Use the curr
 - Corrected 14 option codes or defaults against GTRPRPI1001C.
 - Corrected the claim that six modules were identical and distinguished the Global C-state defaults in 1001C and GTRPR07.
 
-## 1.10.2 - 2026-12-06
+## [1.10.2] - 2026-12-06
 
 ### Changed
 
 - Moved the 571 Appendix H notes into the catalog and placed guidance under every setting.
 - Classified all 918 rows as 5 CHANGE, 370 TUNE and 543 KEEP. Updated both indexes.
 
-## 1.10.1 - 2026-12-06
+## [1.10.1] - 2026-12-06
 
 ### Changed
 
 - Restored the compact setting, type and value columns and the original 347 annotations with 5 CHANGE, 287 TUNE and 55 KEEP labels.
 - Linked the other 571 settings to Appendix H and back, retaining the 1.10.0 guidance.
 
-## 1.10.0 - 2026-12-06
+## [1.10.0] - 2026-12-06
 
 ### Added
 
@@ -142,7 +176,7 @@ Earlier tuning advice and measurements describe historical systems. Use the curr
 - Paired every setting with a recommendation and explanation while keeping option codes, bounds and default marks visible.
 - Revised 41 of 347 earlier recommendations, including unvalidated power, current, voltage and temperature targets and advice on protective features.
 
-## 1.9.2 - 2026-12-06
+## [1.9.2] - 2026-12-06
 
 ### Added
 
@@ -157,7 +191,7 @@ Earlier tuning advice and measurements describe historical systems. Use the curr
 - Corrected 32 notes covering PXE, raw fan PWM scales, ACPI limits, D3cold, power rails and zero values.
 - Distinguished stored codes from displayed quantities and repaired recovery links, headings and spoken labels for repeated settings.
 
-## 1.9.1 - 2026-12-06
+## [1.9.1] - 2026-12-06
 
 ### Changed
 
@@ -168,7 +202,7 @@ Earlier tuning advice and measurements describe historical systems. Use the curr
 - Linked each of the 918 alphabetical entries to its row and repaired reading order for the TPM note, contents and navigation.
 - Clarified three ambiguous RAIDXpert2 selectors, SPI frequency labels and the 40-bit MMIO limit.
 
-## 1.9.0 - 2026-12-06
+## [1.9.0] - 2026-12-06
 
 ### Added
 
@@ -185,7 +219,7 @@ Earlier tuning advice and measurements describe historical systems. Use the curr
 - Separated processor specifications, firmware options and measured limits. Clarified Linux behavior for IOMMU, CPU idle, PCIe power and sleep.
 - Qualified the six-module comparison and corrected the project link and duplicate annotations.
 
-## 1.8.2 - 2026-12-06
+## [1.8.2] - 2026-12-06
 
 ### Added
 
@@ -200,13 +234,15 @@ Earlier tuning advice and measurements describe historical systems. Use the curr
 
 - Removed the PDF/UA-1 claim because the supplement lacked complete tagging.
 
-## 1.8.1 packaging update - 2026-12-06
+## [1.8.1-r2] - 2026-12-06
+
+Packaging update for release 1.8.1.
 
 ### Added
 
 - Added the CC BY 4.0 license, third-party exclusions and an archive inventory. The PDF and its SHA-256 digest stayed unchanged.
 
-## 1.8.1 - 2026-12-03
+## [1.8.1] - 2026-12-03
 
 ### Added
 
@@ -223,14 +259,14 @@ Earlier tuning advice and measurements describe historical systems. Use the curr
 - Explained that a wider temperature hysteresis keeps the fan running faster as temperatures fall.
 - Corrected the `LEGACY (CSM)` label and prevented isolated final table rows.
 
-## 1.8.0 - 2026-12-03
+## [1.8.0] - 2026-12-03
 
 ### Added
 
 - Added a cover, chapter summaries, repeated form headings and 17 links to related forms.
 - Added PDF/UA-1 tagging and expanded navigation to 196 bookmarks. The 49-page edition passed the reported veraPDF 1.30.4 check.
 
-## 1.7.12 - 2026-11-22
+## [1.7.12] - 2026-11-22
 
 Four PDFs carried this version. The last was 208,846 bytes.
 
@@ -245,7 +281,7 @@ Four PDFs carried this version. The last was 208,846 bytes.
 - Reclassified SoC/Uncore OC Mode as KEEP, corrected STAPM Boost Override and removed an unsupported fan performance claim.
 - Restored native text in the platform profile and kept form headings with their first rows.
 
-## 1.7.11 - 2026-10-29
+## [1.7.11] - 2026-10-29
 
 ### Added
 
@@ -260,7 +296,7 @@ Four PDFs carried this version. The last was 208,846 bytes.
 
 - Moved six memory, clock and AC limit recommendations from TUNE to KEEP.
 
-## 1.7.10 - 2026-10-21
+## [1.7.10] - 2026-10-21
 
 ### Changed
 
@@ -270,7 +306,7 @@ Four PDFs carried this version. The last was 208,846 bytes.
 
 - Restored compact PDF content streams, reducing the file from 230,105 to 220,320 bytes.
 
-## 1.7.9 - 2026-10-20
+## [1.7.9] - 2026-10-20
 
 ### Changed
 
@@ -281,7 +317,7 @@ Four PDFs carried this version. The last was 208,846 bytes.
 - Removed unsupported claims that four graphics controls could undervolt the Strix Halo iGPU.
 - Added suspend reliability to the IOMMU tradeoffs.
 
-## 1.7.8 - 2026-09-27
+## [1.7.8] - 2026-09-27
 
 ### Changed
 
@@ -291,7 +327,7 @@ Four PDFs carried this version. The last was 208,846 bytes.
 
 - Removed an unverified milliwatt unit from PMF limits, flagged the unresolved network driver and clarified that Array Size Unit has no compiled default.
 
-## 1.7.7 - 2026-09-27
+## [1.7.7] - 2026-09-27
 
 ### Added
 
@@ -302,7 +338,7 @@ Four PDFs carried this version. The last was 208,846 bytes.
 
 - Distinguished runtime D3 and D3Cold behavior from sleep and wake settings. Recorded the host’s default GTT policy.
 
-## 1.7.6 - 2026-09-27
+## [1.7.6] - 2026-09-27
 
 ### Changed
 
@@ -318,7 +354,7 @@ Four PDFs carried this version. The last was 208,846 bytes.
 - Corrected descriptions of ASPM, CLKREQ#, Slow PPT averaging, TjMax and AC power limits.
 - Withdrew the claim that all KVM guests require an IOMMU.
 
-## 1.7.5 - 2026-09-05
+## [1.7.5] - 2026-09-05
 
 ### Added
 
@@ -337,13 +373,13 @@ Four PDFs carried this version. The last was 208,846 bytes.
 
 - Identified the IOMMU default as Auto `0xF`, which resolved to Enabled on the reference system.
 
-## 1.7.4 - 2026-09-03
+## [1.7.4] - 2026-09-03
 
 ### Changed
 
 - Shortened the README and changelog and refreshed the PDF version, date and digest without changing the catalog.
 
-## 1.7.3 - 2026-09-02
+## [1.7.3] - 2026-09-02
 
 ### Fixed
 
@@ -351,14 +387,14 @@ Four PDFs carried this version. The last was 208,846 bytes.
 - Corrected unavailable options, mismatched defaults and copied fan, power and device notes.
 - Removed an incorrect submenu from Accept `0x7011`.
 
-## 1.7.2 - 2026-08-29
+## [1.7.2] - 2026-08-29
 
 ### Fixed
 
 - Removed the ineffective `amd_iommu=on` argument from the host profile and identified the role of `iommu=pt` in ry-install 7.164+.
 - Corrected the Corrector Branch Predictor default to Disable and removed unsupported Auto labels from streaming and ACP power controls.
 
-## 1.7.1 - 2026-08-15
+## [1.7.1] - 2026-08-15
 
 ### Added
 
@@ -369,7 +405,7 @@ Four PDFs carried this version. The last was 208,846 bytes.
 - Repaired 25 submenu lists and broken STT temperature labels.
 - Corrected AC and DC guidance, PSPP and MWAIT options and the distinction between TjMax and AMD’s rating.
 
-## 1.7.0 - 2026-07-27
+## [1.7.0] - 2026-07-27
 
 ### Changed
 
@@ -380,7 +416,7 @@ Four PDFs carried this version. The last was 208,846 bytes.
 
 - Removed page headers and appendix text from RAID submenu lists and condensed runtime placeholders.
 
-## 1.6.5 - 2026-07-26
+## [1.6.5] - 2026-07-26
 
 ### Changed
 
@@ -393,37 +429,37 @@ Four PDFs carried this version. The last was 208,846 bytes.
 - Corrected misplaced explanations for 45 Curve Shaper rows and several memory, power and fan controls.
 - Excluded appendix rows from the count, reducing it from 1,018 to 1,010 settings.
 
-## 1.6.4 - 2026-07-04
+## [1.6.4] - 2026-07-04
 
 ### Fixed
 
 - Corrected the Realtek controller name to RTL8127.
 
-## 1.6.3 - 2026-06-25
+## [1.6.3] - 2026-06-25
 
 ### Added
 
 - Added Unicode mappings to every PDF font for text extraction.
 
-## 1.6.2 - 2026-06-25
+## [1.6.2] - 2026-06-25
 
 ### Fixed
 
 - Removed the period from View Array Properties (`0x240`) in that edition. [Page 76](GTR9Pro_BIOS_Settings.pdf#page=76) retains the final period in the extracted 1001C title.
 
-## 1.6.1 - 2026-06-25
+## [1.6.1] - 2026-06-25
 
 ### Added
 
 - Embedded font subsets, added bookmarks, page labels and metadata, and optimized the PDF for web viewing.
 
-## 1.6.0 - 2026-06-24
+## [1.6.0] - 2026-06-24
 
 ### Changed
 
 - Replaced the introduction with a one-page legend in the 106-page reference.
 
-## 1.5.2 - 2026-06-24
+## [1.5.2] - 2026-06-24
 
 The published digest matches the [106-page upload](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/9ceb8610b33700a6469f8efa958c21e28e15d5f6). The [later two-page upload](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/0a984d99777210b497e42e90be56e115690a4d52) retained that digest in error.
 
@@ -431,50 +467,50 @@ The published digest matches the [106-page upload](https://github.com/ryanmusant
 
 - Added a revision guide and a BIOS download link to the README.
 
-## 1.5.1 - 2026-06-24
+## [1.5.1] - 2026-06-24
 
 ### Fixed
 
 - Corrected copied SATA, UFS, VGA and PS2 guidance and restored ten default markers.
 
-## 1.5.0 - 2026-06-24
+## [1.5.0] - 2026-06-24
 
 ### Changed
 
 - Adopted GTRPRPI1001C as the reference image and compared the catalog with GTRPR07.
 
-## 1.4.1 - 2026-06-24
+## [1.4.1] - 2026-06-24
 
 ### Fixed
 
 - Corrected the counts after deduplication to 421 performance markers and 978 defaults.
 
-## 1.4.0 - 2026-06-23
+## [1.4.0] - 2026-06-23
 
 ### Removed
 
 - Removed 35 duplicate rows while preserving distinct hardware controls, reducing the document from 113 pages to 106.
 
-## 1.3.11 - 2026-06-23
+## [1.3.11] - 2026-06-23
 
 ### Changed
 
 - Recounted the unchanged PDF incorrectly as 446 performance markers and 1,004 defaults. The [1.4.1 correction](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/4b08eb837814da1661641e9c7e0375eb9d152381/CHANGELOG.md#L3-L20) confirms 442 and 1,005 for this table.
 
-## 1.3.10 - 2026-06-23
+## [1.3.10] - 2026-06-23
 
 ### Fixed
 
 - Corrected Markdown indentation so GitHub displayed release notes as lists. The PDF remained unchanged.
 
-## 1.3.9 - 2026-06-23
+## [1.3.9] - 2026-06-23
 
 ### Changed
 
 - Shaded the 1,005 default lines blue and 442 performance lines red, leaving the legend unshaded.
 - Recorded the PDF SHA-256 shared by versions 1.3.9 through 1.3.11 as `41abf78997ffea37e89a905ef5efbd458e13a2bb716cb1c8dfb7cb80a3d86da9`.
 
-## 1.3.8 - 2026-06-23
+## [1.3.8] - 2026-06-23
 
 ### Changed
 
@@ -485,20 +521,22 @@ The published digest matches the [106-page upload](https://github.com/ryanmusant
 
 - Removed three duplicate heading styles that prevented Word from opening the source.
 
-## 1.3.7 - 2026-06-22
+## [1.3.7] - 2026-06-22
 
 ### Changed
 
 - Shortened the introduction and consolidated the reminder to record original settings.
 - Reported 1,045 settings in 149 tables across 113 pages. The tables contained 442 performance marks and 1,005 defaults. The earlier count of 1,006 included a mark outside the tables.
 
-## 1.3.6 - 2026-06-22
+## [1.3.6] - 2026-06-22
 
 ### Fixed
 
 - Removed an orphaned Word comments relationship file in the [22 June account](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/cd16834e9007bd5b40cfb3b8d7385dae6405708f/CHANGELOG.md#L14-L17).
 
-## 1.3.6 earlier record - 2026-06-21
+## [1.3.6-r1] - 2026-06-21
+
+Initial release record that shared version number 1.3.6.
 
 The [21 June account](https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/89b2f5f5d9cefc73f337acf76c0d2684109df397/CHANGELOG.md#L3-L30) used the same version number.
 
@@ -511,43 +549,43 @@ The [21 June account](https://github.com/ryanmusante/gtr9-pro-bios-reference/blo
 
 - Removed 24 repeated rows covering ten fan controls, two TPM entries, four DisplayPort entries and eight RAID disk properties. Retained distinct per-port controls.
 
-## 1.3.5 - 2026-06-19
+## [1.3.5] - 2026-06-19
 
 ### Removed
 
 - Removed performance markers from 603 rows unrelated to performance.
 
-## 1.3.4 - 2026-06-19
+## [1.3.4] - 2026-06-19
 
 ### Fixed
 
 - Restored 18 missing selection defaults while leaving eight platform-specific and two uncertain rows unmarked.
 
-## 1.3.3 - 2026-06-19
+## [1.3.3] - 2026-06-19
 
 ### Fixed
 
 - Added missing markers to 348 numeric rows with inline defaults.
 
-## 1.3.2 - 2026-06-19
+## [1.3.2] - 2026-06-19
 
 ### Changed
 
 - Adjusted default blue to `#2563EB` and performance red to `#D50000` for better color separation.
 
-## 1.3.1 - 2026-06-19
+## [1.3.1] - 2026-06-19
 
 ### Changed
 
 - Standardized blue markers for defaults and red markers for performance guidance.
 
-## 1.3.0 - 2026-06-19
+## [1.3.0] - 2026-06-19
 
 ### Changed
 
 - Moved recommendations into a three-column portrait layout.
 
-## 1.2.3 - 2026-06-19
+## [1.2.3] - 2026-06-19
 
 ### Changed
 
@@ -557,32 +595,42 @@ The [21 June account](https://github.com/ryanmusante/gtr9-pro-bios-reference/blo
 
 - Restored missing footer page numbers and removed an empty comments file.
 
-## 1.2.2 - 2026-06-17
+## [1.2.2] - 2026-06-17
 
 ### Fixed
 
 - Corrected the opening quotation marks in two performance notes.
 
-## 1.2.1 - 2026-06-17
+## [1.2.1] - 2026-06-17
 
 ### Changed
 
 - Condensed the runtime USB mass-storage list into one row.
 
-## 1.2.0 - 2026-06-15
+## [1.2.0] - 2026-06-15
 
 ### Added
 
 - Added tiered performance recommendations and a legend.
 
-## 1.1.0 - 2026-06-15
+## [1.1.0] - 2026-06-15
 
 ### Added
 
 - Added DASH/ASF and RAIDXpert2 chapters and listed excluded UEFI forms in Appendix A.
 
-## 1.0.0 - 2026-06-15
+## [1.0.0] - 2026-06-15
 
 ### Added
 
 - Published the first catalog of 1,134 settings in 167 forms across five form sets from `GTRPR05.rom`.
+[Unreleased]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/a5ca3248d90cd3f332f8d6f4646748b1559bb2de...HEAD
+[1.12.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/a5ca3248d90cd3f332f8d6f4646748b1559bb2de...main
+[1.11.3]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/427d10061d1fd48dfbab573d04f07697d919a900...a5ca3248d90cd3f332f8d6f4646748b1559bb2de
+[1.11.1]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/a2280178c53c4e3e66c9a5034155dea067689d99...427d10061d1fd48dfbab573d04f07697d919a900
+[1.10.3]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/a2280178c53c4e3e66c9a5034155dea067689d99
+[1.5.2]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/9ceb8610b33700a6469f8efa958c21e28e15d5f6
+[1.4.1]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/4b08eb837814da1661641e9c7e0375eb9d152381
+[1.4.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/c6072f9c7b7ba31555f25f795303dfe8a29ee24c
+[1.3.6]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/cd16834e9007bd5b40cfb3b8d7385dae6405708f
+[1.3.6-r1]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/89b2f5f5d9cefc73f337acf76c0d2684109df397
