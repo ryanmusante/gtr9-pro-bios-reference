@@ -2,7 +2,7 @@
 
 **[Open the 100-page reference](GTR9Pro_BIOS_Settings.pdf)** · [Find a setting](#find-a-setting) · [Before making changes](#before-changing-a-value) · [Verify the PDF](#verify-the-pdf) · [Changelog](CHANGELOG.md) · [License](LICENSE)
 
-Version 1.13.0 · Revised 27 December 2026 · By Ryan Musante
+Version 1.14.0 · Revised 27 December 2026 · By Ryan Musante
 
 The **918 settings** in this reference come from **GTRPRPI1001C**. Match your board and installed BIOS first. A compiled default can differ from both the value saved in Setup and the value in use after startup. Pages [78](GTR9Pro_BIOS_Settings.pdf#page=78) and [97](GTR9Pro_BIOS_Settings.pdf#page=97) compare GTRPR07 and GTRPR09. The package contains documentation only.
 
@@ -16,11 +16,11 @@ The **918 settings** in this reference come from **GTRPRPI1001C**. Match your bo
 
 On Linux, [page 98](GTR9Pro_BIOS_Settings.pdf#page=98) starts with read-only board, BIOS and Ethernet checks. If an identifier is missing or conflicts with the case label, confirm the serial number and permitted update path privately with [Beelink support](https://www.bee-link.com/pages/contact-us). Redact identifiers and boot arguments before sharing any output publicly.
 
-In the [`lspci -Dnnk -d ::0200` output](https://man.archlinux.org/man/lspci.8), look for the built-in Ethernet controller’s vendor and device IDs. The [PCI ID list](https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids) identifies `[10ec:8127]` as Realtek RTL8127 (bound by mainline `r8169` from Linux 6.16+, with suspend fixes in 6.18 and RSS in 7.4, or out-of-tree Realtek `r8127` DKMS) and `[8086:57b0]` as Intel E610-XT/E610-XT2 (bound by mainline `ixgbe` from Linux 6.14+). Other E610 variants have different IDs. An add-in adapter or loaded driver cannot identify the motherboard or certify firmware eligibility.
+In the [`lspci -Dnnk -d ::0200` output](https://man.archlinux.org/man/lspci.8), look for the built-in Ethernet controller’s vendor and device IDs. The [PCI ID list](https://raw.githubusercontent.com/pciutils/pciids/master/pci.ids) identifies `[10ec:8127]` as Realtek RTL8127 (bound by mainline `r8169` from Linux 6.16+, with suspend/shutdown fixes in 6.18 / 6.17.11 and MSI-X RSS in 7.4, or out-of-tree Realtek `r8127` DKMS — verify `D3hot` power transition and kernel compatibility) and `[8086:57b0]` as Intel E610-XT/E610-XT2 (bound by mainline `ixgbe` from Linux 6.14+). Other E610 variants have different IDs. An add-in adapter or loaded driver cannot identify the motherboard or certify firmware eligibility.
 
-**Firmware compatibility.** [Beelink’s Q1 notes](https://www.bee-link.com/blogs/all/bios-update-summary-for-q1-2026) identify GTRPR05 for the new network controller in item 12 and restrict GTRPR07 to the GTRPR0X family in item 29. The GTRPR09 folder also specifies GTRPR0X, and its accompanying vendor PDF filename (`GTR9---GTRPR09--Upgrade-AGESA-to-1_0_0_2b-Use-USB-to-flash-BIOS-.pdf`) identifies **AGESA 1.0.0.2b** (Beelink’s latest official v2.2 release as of December 2026, while upstream Strix Halo firmware reaches AGESA `1.0.0.2e` / PMFW `10.100.16.0`). On v2.2 `GTRPRPI1001C`, an AMD CPM `$A26` `GpioGroupId 0x13` conflict with empty `$A13`/`$A15` reset tables can drop the second `RTL8127` port (`00:03.2`) across warm resets until AC power is unplugged ([page 54](GTR9Pro_BIOS_Settings.pdf#page=54)). In the Version 1 Intel E610 directory, `GTRP112` (10 June 2026) targets Zen 5 16/32-bit `RDSEED` erratum [AMD-SB-7055](https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7055.html) (`CVE-2025-62626`) for `GTRP1XX` boards only. If your installed BIOS reads `GTRPRPI1001C`, ask Beelink to confirm the permitted path before treating it as a GTRPR0X starting version. The archived 1001C note names GTRPR05 and PI 1.0.0.1c, yet its heading includes 390 in the 395 directory. A matching Ethernet controller or newer ZIP date cannot establish that an image is safe to flash.
+**Firmware compatibility.** [Beelink’s Q1 notes](https://www.bee-link.com/blogs/all/bios-update-summary-for-q1-2026) identify GTRPR05 for the new network controller in item 12 and restrict GTRPR07 to the GTRPR0X family in item 29. The GTRPR09 folder also specifies GTRPR0X, and its accompanying vendor PDF filename (`GTR9---GTRPR09--Upgrade-AGESA-to-1_0_0_2b-Use-USB-to-flash-BIOS-.pdf`) identifies **AGESA 1.0.0.2b** (Beelink’s latest official v2.2 release as of December 2026, while upstream Strix Halo firmware reaches AGESA `1.0.0.2e` / PMFW `10.100.16.0`). On v2.2 `GTRPRPI1001C`, an AMD CPM `$A26` `GpioGroupId 0x13` conflict with empty `$A13`/`$A15` reset tables can drop the secondary `RTL8127` port (`00:03.2`, alongside primary LAN1 on `00:02.1`) across warm resets until AC power is unplugged for 30 seconds ([page 54](GTR9Pro_BIOS_Settings.pdf#page=54)). In the Version 1 Intel E610 directory, `GTRP112` (10 June 2026) targets Zen 5 16/32-bit `RDSEED` erratum [AMD-SB-7055](https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7055.html) (`CVE-2025-62626`) for `GTRP1XX` boards only. If your installed BIOS reads `GTRPRPI1001C`, ask Beelink to confirm the permitted path before treating it as a GTRPR0X starting version. The archived 1001C note names GTRPR05 and PI 1.0.0.1c, yet its heading includes 390 in the 395 directory. A matching Ethernet controller or newer ZIP date cannot establish that an image is safe to flash.
 
-### Check the board in fish
+### Check the board in Fish
 
 Run these read-only commands locally. Keep serial numbers and boot arguments private.
 
@@ -35,44 +35,44 @@ Treat a missing board revision or a mismatch as a reason to stop. Beelink’s fo
 
 ## Find a setting
 
-Download the PDF for offline use. Browse forms on pages 5–7, hexadecimal form IDs on pages 82–84 or names on pages 85–97. Match the chapter and form ID together. The same prompt can appear under different parent controls.
+Download the PDF for offline use. Browse forms and form-set density on [pages 5–7](GTR9Pro_BIOS_Settings.pdf#page=5), hexadecimal form IDs on [pages 82–84](GTR9Pro_BIOS_Settings.pdf#page=82) or names on [pages 85–97](GTR9Pro_BIOS_Settings.pdf#page=85) (with GTRPR09 form differences on [page 97](GTR9Pro_BIOS_Settings.pdf#page=97)). Match the chapter and form ID together. The same prompt can appear under different parent controls.
 
 | Task | Page |
 | --- | --- |
-| Read a row and compare the historical 1.10.3 host profile with the 7.312.0 CachyOS suite | [p. 2](GTR9Pro_BIOS_Settings.pdf#page=2) |
+| Read a row and compare 1.10.3 with the 7.312.0+rev.12 CachyOS suite | [p. 2](GTR9Pro_BIOS_Settings.pdf#page=2) |
 | Contents | [p. 3](GTR9Pro_BIOS_Settings.pdf#page=3) |
-| Check dependencies | [p. 4](GTR9Pro_BIOS_Settings.pdf#page=4) |
-| Find forms in catalog order | [p. 5](GTR9Pro_BIOS_Settings.pdf#page=5) |
-| Compare CPU fan modes and start PWM | [p. 10](GTR9Pro_BIOS_Settings.pdf#page=10) |
+| Check setting dependencies and the UEFI HII / IFR pipeline schematic | [p. 4](GTR9Pro_BIOS_Settings.pdf#page=4) |
+| Find forms in catalog order and HII form-set row density (`Figure 0.2`) | [pp. 5–7](GTR9Pro_BIOS_Settings.pdf#page=5) |
+| Compare CPU fan modes, PWM transfer curve and rear-jack `CLR CMOS` recovery | [pp. 10, 19](GTR9Pro_BIOS_Settings.pdf#page=10) |
 | Check password and Secure Boot behavior | [p. 17](GTR9Pro_BIOS_Settings.pdf#page=17) |
 | Check IOMMU and preboot DMA protection | [p. 30](GTR9Pro_BIOS_Settings.pdf#page=30) |
-| Compare UMA graphics reservations and FCH `I²C`/I3C modes | [p. 31](GTR9Pro_BIOS_Settings.pdf#page=31) |
+| Compare UMA / Linux `TTM` memory pools and `IOMMU PerfOpt` schematics | [pp. 31, 40](GTR9Pro_BIOS_Settings.pdf#page=31) |
 | Configure AC power-loss recovery (`Ac Power Loss Options`) | [p. 33](GTR9Pro_BIOS_Settings.pdf#page=33) |
 | Compare board power profiles | [p. 34](GTR9Pro_BIOS_Settings.pdf#page=34) |
 | Review AMD PBS `GTRPR09` question-ID shifts and v2.2 CPM GPIO notes | [p. 54](GTR9Pro_BIOS_Settings.pdf#page=54) |
 | Resolve conflicting help and values | [p. 66](GTR9Pro_BIOS_Settings.pdf#page=66) |
-| Review RAID and data-loss precautions | [p. 73](GTR9Pro_BIOS_Settings.pdf#page=73) |
+| Review `APTS` 16-state mirrors, PE32 driver evolution and dual-NVMe RAID risks | [pp. 71–76](GTR9Pro_BIOS_Settings.pdf#page=71) |
 | Check driver menus and exclusions | [p. 77](GTR9Pro_BIOS_Settings.pdf#page=77) |
 | Identify the three images and AGESA revisions | [p. 78](GTR9Pro_BIOS_Settings.pdf#page=78) |
 | Open the hardware, firmware and Linux technical sources | [pp. 79–80](GTR9Pro_BIOS_Settings.pdf#page=79) |
 | Look up glossary terms and compare the two fan startup defaults | [p. 81](GTR9Pro_BIOS_Settings.pdf#page=81) |
-| Look up a hexadecimal form ID | [p. 82](GTR9Pro_BIOS_Settings.pdf#page=82) |
+| Look up a hexadecimal form ID and the 7-form-set namespace map | [pp. 82–84](GTR9Pro_BIOS_Settings.pdf#page=82) |
 | Look up a setting alphabetically | [p. 85](GTR9Pro_BIOS_Settings.pdf#page=85) |
 | Read GTRPR09 changes | [p. 97](GTR9Pro_BIOS_Settings.pdf#page=97) |
-| Run read-only Linux checks in fish | [p. 98](GTR9Pro_BIOS_Settings.pdf#page=98) |
+| Run read-only Linux checks in Fish | [p. 98](GTR9Pro_BIOS_Settings.pdf#page=98) |
 | Compare CPU idle readings and identify the selected suspend mode | [p. 99](GTR9Pro_BIOS_Settings.pdf#page=99) |
-| Distinguish a rejected bootloader from a BitLocker or LUKS2 unlock request | [p. 100](GTR9Pro_BIOS_Settings.pdf#page=100) |
+| Triage black-screen `CLR CMOS`, rejected bootloader, BitLocker and LUKS2 faults | [p. 100](GTR9Pro_BIOS_Settings.pdf#page=100) |
 
 ## Interpret the catalog
 
 For the terminology in the [glossary on page 81](GTR9Pro_BIOS_Settings.pdf#page=81) and the specification links on [page 80](GTR9Pro_BIOS_Settings.pdf#page=80), see the [UEFI 2.11 contents](https://uefi.org/specs/UEFI/2.11/). Chapter 32 covers Secure Boot. Section 33.2.5 explains form sets, questions, options and defaults.
 
-- Printed setting names and option strings preserve compiled firmware ASCII and casing (`I2C`, `Ac Power Loss Options`), whereas editorial prose uses standard notation (`I²C`, `AC power-loss recovery`).
-- A **blue square (`■`)** marks the compiled Standard Default for 1001C. Saved values, runtime slots and live device identity require local checks. Date and time defaults are templates.
-- **◆ CHANGE** describes a conditional alternative. **▲ TUNE** depends on hardware, workload or policy. **● KEEP** preserves a working baseline or identifies an observation.
-- The 918 printed entries contain 552 KEEP, 361 TUNE and 5 CHANGE notes. The 900 marked rows and 18 unmarked rows represent 984 question declarations, including conditional copies. [Page 78](GTR9Pro_BIOS_Settings.pdf#page=78) identifies the unmarked fields and explains the earlier comparison.
-- The two form indexes cover 186 of 202 forms in seven selected English form-sets. Sixteen forms fall outside the indexes. The earlier count of 1,010 adds 90 PMF entries and the repeated RAID selectors in forms 0x211 and 0x320.
-- The printed rows use six types. They include 659 selections, 241 numeric fields, 14 text fields, two passwords, one date and one time. The [1.11.1 extraction](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/427d10061d1fd48dfbab573d04f07697d919a900) counts checkboxes as a seventh type. [Page 77](GTR9Pro_BIOS_Settings.pdf#page=77) explains which controls appear in notes.
+- Printed setting prompts and option strings preserve compiled firmware ASCII (`I2C`, `Ac Power Loss Options`), whereas editorial prose uses standard notation (`I²C`, `AC power-loss recovery`) without altering any UEFI HII identifier ([page 2](GTR9Pro_BIOS_Settings.pdf#page=2)).
+- A **blue square (`■`)** marks the compiled `1001C` Standard Default. Saved NVRAM values, runtime slots and live hardware enumeration require local checks, while RTC date (`2025-01-01`) and time (`00:00:00`) defaults are templates ([page 8](GTR9Pro_BIOS_Settings.pdf#page=8)).
+- **◆ CHANGE** marks a conditional Linux recommendation (`5` rows), **▲ TUNE** marks hardware-, workload- or policy-dependent controls (`361` rows), and **● KEEP** preserves a verified working baseline or documents a read-only firmware observation (`552` rows; [page 7](GTR9Pro_BIOS_Settings.pdf#page=7)).
+- The 918 printed catalog entries comprise 552 KEEP, 361 TUNE and 5 CHANGE notes. Together, the 900 default-marked rows and 18 unmarked action or status rows summarize 984 raw IFR question declarations, including conditional copies; [page 78](GTR9Pro_BIOS_Settings.pdf#page=78) itemizes every unmarked field.
+- Both form indexes cover 186 of 202 declared forms across seven selected English form-sets, leaving 16 zero-control container forms on [page 77](GTR9Pro_BIOS_Settings.pdf#page=77). The historical 1,010 count adds 90 mirrored PMF `APTS` entries ([page 71](GTR9Pro_BIOS_Settings.pdf#page=71)) plus repeated `0x211`/`0x320` RAID selectors.
+- Printed catalog rows span six input types: 659 selections, 241 numeric fields, 14 text fields, two passwords, one date and one time. The [1.11.1 extraction](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/427d10061d1fd48dfbab573d04f07697d919a900) counts checkboxes separately as a seventh type, and [page 77](GTR9Pro_BIOS_Settings.pdf#page=77) explains excluded controls.
 
 ## Before changing a value
 
@@ -82,12 +82,12 @@ If a boot or disk setting is involved, [page 100](GTR9Pro_BIOS_Settings.pdf#page
 
 | Area | What to verify |
 | --- | --- |
-| Boot and disk access | Test an independent unlock method and trusted recovery media first. [Clearing the TPM](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/initialize-and-configure-ownership-of-the-tpm) can remove protected keys. [Restoring factory Secure Boot keys](https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-troubleshooting-guide) (KB5085046) can remove `Windows UEFI CA 2023` trust and require Microsoft’s `SecureBootRecovery.efi` USB tool. For LUKS2 on Linux, verify [alternative unlock methods and `systemd-pcrlock`](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html) before changing firmware or PCR 7 state. |
-| Storage | Preserve the installed NVMe mode. Enabling [AMD NVMe RAID](https://drivers.amd.com/relnotes/amd%20raid%20user%20guide%20-%2053987_3.31%20apr%202024.pdf#page=95) (Publication 53987 Rev. 3.31) affects all connected NVMe drives. Confirm boot-driver support, disk identities and a restorable backup. AMD lists [RAID 0 and 1 for the 395](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-ai-max-series/amd-ryzen-ai-max-plus-395.html) even though the shared menu offers more levels. |
-| CPU fans | In Automatic Mode, [Beelink](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9pro) recommends a **Fan start PWM of at least 65 decimal** and illustrates 100. The 1001C form also has a conditional value of 70. Confirm the active branch on [page 10](GTR9Pro_BIOS_Settings.pdf#page=10) and verify that both fans start reliably. |
-| Power and AC recovery | [AMD](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html) lists 55 W default TDP and a 45–120 W configurable range. [Beelink](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9-pro-TFn) describes Balance at 120 W and Performance up to 140 W, and documents [AC power-loss recovery](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9-pro) under `FCH Common Options -> Ac Power Loss Options` ([page 33](GTR9Pro_BIOS_Settings.pdf#page=33); note `Ac Loss Control` does not implement an ErP / Deep S5 standby rail cut-off, and v2.2 `GTRPR09` users report rear USB4 `~20 Gbps` throughput caps and DisplayPort contention under sustained USB4 NVMe load). Neither a profile rating nor a field maximum establishes safe manual voltage, current, power, temperature or clock limits. |
+| Boot and disk access | Test an independent disk-unlock method and trusted recovery media first. [Clearing the TPM](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/initialize-and-configure-ownership-of-the-tpm) removes protected keys, while [restoring factory Secure Boot keys](https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/secure-boot-troubleshooting-guide) (KB5085046) drops `Windows UEFI CA 2023` trust (`SecureBootRecovery.efi`). On Linux LUKS2, enroll a recovery passphrase and [`systemd-pcrlock`](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html) before altering PCR 7 ([page 100](GTR9Pro_BIOS_Settings.pdf#page=100)). |
+| Storage | Preserve the installed independent non-RAID NVMe baseline ([page 76](GTR9Pro_BIOS_Settings.pdf#page=76)). Enabling [AMD NVMe RAID](https://drivers.amd.com/relnotes/amd%20raid%20user%20guide%20-%2053987_3.31%20apr%202024.pdf#page=95) (Publication 53987 Rev. 3.31) re-binds all connected NVMe drives and alters boot paths. Confirm `rcraid` boot-driver support, drive serial identities and a restorable offline backup; AMD lists only [RAID 0 and 1 on the 395](https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-ai-max-series/amd-ryzen-ai-max-plus-395.html). |
+| CPU fans and CMOS reset | In Automatic Mode, [Beelink](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9pro) recommends **Fan start PWM of at least 65 decimal** and illustrates 100, while 1001C has a 70 branch ([pages 10, 19](GTR9Pro_BIOS_Settings.pdf#page=19)). If tuning causes black-screen boot failure, unplug AC and hold the rear 3.5 mm jack `CLR CMOS` pinhole for 10 seconds. |
+| Power and AC recovery | [AMD](https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html) specifies 55 W default TDP (45–120 W cTDP); [Beelink](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9-pro-TFn) rates Balance at 120 W, Performance up to 140 W, and [AC power-loss recovery](https://doc.bee-link.com.cn/books/gtr9-pro-bios/page/gtr9-pro) under `Ac Power Loss Options` ([page 33](GTR9Pro_BIOS_Settings.pdf#page=33), without ErP Deep S5 cut-off). Field bounds never certify safe voltage, power, thermal or clock limits. |
 
-**Read the units before comparing limits.** On [pages 34–35](GTR9Pro_BIOS_Settings.pdf#page=34), the system profile uses watts, the sustained power limit (SPL) and package power tracking (PPT) limits use milliwatts, and the slow PPT time constant uses seconds. Leave **SPL Control** and **PPT Control** on Auto unless Beelink has validated overrides for your unit (for the CachyOS workstation suite’s 85 W / 90 °C profile audit, see [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit) `7.312.0`). The 1001C form marks a 90 °C threshold. AMD’s 100 °C maximum operating temperature is a separate processor specification. [AMD warns](https://docs.amd.com/r/en-US/68886-ryzen-master-user-guide/Warning) that operation outside specifications can damage hardware and corrupt data.
+**Read the units before comparing limits.** On [pages 34–35](GTR9Pro_BIOS_Settings.pdf#page=34), the system profile uses watts, the sustained power limit (SPL) and package power tracking (PPT) limits use milliwatts, and the slow PPT time constant uses seconds. Leave **SPL Control** and **PPT Control** on Auto unless Beelink has validated overrides for your unit (for the CachyOS workstation suite’s 85 W / 90 °C profile audit, see [`cachyos-tuning-audit`](https://github.com/ryanmusante/cachyos-tuning-audit) `7.312.0+rev.12`). The 1001C form marks a 90 °C threshold. AMD’s 100 °C maximum operating temperature is a separate processor specification. [AMD warns](https://docs.amd.com/r/en-US/68886-ryzen-master-user-guide/Warning) that operation outside specifications can damage hardware and corrupt data.
 
 **Check the form before interpreting a code.** In System Configuration, both 28W and Auto use `0xF`. The [compiled default](GTR9Pro_BIOS_Settings.pdf#page=34) is 120W (`0x3`). Check the displayed profile and its parent ECO Mode. In the [firmware rollback controls](GTR9Pro_BIOS_Settings.pdf#page=39), SPL means security patch level. Changing those settings can permanently restrict the firmware revisions the CPU accepts.
 
@@ -104,19 +104,20 @@ Leave both selectors on Auto to retain trained timing. Neither manual value esta
 
 ## Interpret the Linux checks
 
-Run the final block on [page 98](GTR9Pro_BIOS_Settings.pdf#page=98) twice during the same boot. The worked example on [page 99](GTR9Pro_BIOS_Settings.pdf#page=99) uses a ten-second interval. Compare the same CPU, idle driver and state. CPU idle counters alone cannot establish whether the computer entered system suspend. For companion CachyOS provisioning, post-boot verification and telemetry on the GTR9 Pro (`7.312.0` baseline), see [`ry-install`](https://github.com/ryanmusante/ry-install), [`ry-verify`](https://github.com/ryanmusante/ry-verify), [`cachyos-gtr9-iso`](https://github.com/ryanmusante/cachyos-gtr9-iso), [`ry-dashboard`](https://github.com/ryanmusante/ry-dashboard), [`cachyos-kvm-configuration`](https://github.com/ryanmusante/cachyos-kvm-configuration) and [`gtr9-postboot-log-analysis`](https://github.com/ryanmusante/gtr9-postboot-log-analysis).
+Run the final block on [page 98](GTR9Pro_BIOS_Settings.pdf#page=98) twice during the same boot. The worked example on [page 99](GTR9Pro_BIOS_Settings.pdf#page=99) uses a ten-second interval. Compare the same CPU, idle driver and state. CPU idle counters alone cannot establish whether the computer entered system suspend. For companion CachyOS provisioning, post-boot verification and telemetry on the GTR9 Pro, see [`ry-install`](https://github.com/ryanmusante/ry-install) (`7.312.0`), [`ry-verify`](https://github.com/ryanmusante/ry-verify) (`7.312.0`), [`cachyos-gtr9-iso`](https://github.com/ryanmusante/cachyos-gtr9-iso) (`7.312.0`), [`ry-dashboard`](https://github.com/ryanmusante/ry-dashboard) (`1.9.0`), [`cachyos-kvm-configuration`](https://github.com/ryanmusante/cachyos-kvm-configuration) (`7.3.0`) and [`gtr9-postboot-log-analysis`](https://github.com/ryanmusante/gtr9-postboot-log-analysis) (`7.42.0`).
 
-- Compare product, board, firmware and Ethernet IDs together. A loaded driver (`r8169` or `ixgbe`) alone cannot confirm firmware compatibility.
-- The [AMDGPU counters](https://docs.kernel.org/gpu/amdgpu/driver-misc.html) report `mem_info_vram_total`, `mem_info_vis_vram_total` and `mem_info_gtt_total` in bytes, while `/sys/module/ttm/parameters/pages_limit` caps dynamic TTM page allocations. Adding VRAM and GTT totals can overstate usable physical memory. The [512M example on page 31](GTR9Pro_BIOS_Settings.pdf#page=31) assumes the workload can use shared memory. Linux `7.3-rc4+` deprecates `amdgpu.gttsize` in favor of `ttm.pages_limit`, and Linux `7.0+` `amd-smi set --mem-carveout` requires VBIOS ATCS `0xA` and IGP table v2.3 (`amd-smi static --mem-carveout`). Use `amdgpu.cwsr_enable=0` only when hitting `ROCm#5590` `gfx1151` compute preemption hangs, and note `ROCm/TheRock#8709` (`MC28` Data Fabric MCE hangs under concurrent `gfx1151` ROCm + `amdxdna` NPU load on PMFW `< 10.100.8.0` unless `FCLK` is held at top DPM state; [page 59](GTR9Pro_BIOS_Settings.pdf#page=59)).
-- [AMD’s RDNA 3.5 guide](https://rocm.docs.amd.com/en/latest/reference/system-optimization/rdna3-5.html) (ROCm 10.2.0) lists Linux 6.18.4 or later for `gfx1151` outside its named Ubuntu 24.04 HWE/OEM branches. The compatibility table covers AMD’s prebuilt ROCm binaries and notes native distribution packages in Arch Linux 2026.02.01, Fedora 43 and Ubuntu 26.04. On CachyOS, check `uname -r`, `/sys/module/ttm/parameters/pages_limit`, the ROCm package source and the runtime version separately.
-- In [Linux sleep states](https://docs.kernel.org/admin-guide/pm/sleep-states.html), the presence of `deep` indicates suspend-to-RAM support. On ACPI systems this is S3. In `[s2idle] deep`, suspend-to-idle is selected. Check the [systemd targets](https://www.freedesktop.org/software/systemd/man/latest/systemd.special.html) separately. A [masked unit](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html) blocks activation through that path.
-- For [CPU idle](https://docs.kernel.org/admin-guide/pm/cpuidle.html), `disable=1` excludes a state on the CPU being inspected. In Linux 7.4, the kernel [increments `usage`](https://github.com/torvalds/linux/blob/v7.4/drivers/cpuidle/cpuidle.c#L313) for the state the driver reports entering successfully. Its `time` counter estimates cumulative residency in microseconds. Actual hardware residency may differ. If entry fails, the kernel increments [`rejected`](https://github.com/torvalds/linux/blob/v7.4/drivers/cpuidle/cpuidle.c#L352) for the requested state.
-- The [IOMMU group interface](https://github.com/torvalds/linux/blob/v7.4/Documentation/ABI/testing/sysfs-kernel-iommu_groups) describes the default domain. `identity` bypasses DMA translation (and in Linux 7.4+, AMD IOMMU `PerfOpt` allows supported integrated GPUs in an identity domain to bypass GPA-to-SPA translation while retaining IR/IW permission checks), `DMA` translates addresses and `DMA-FQ` batches invalidations. Backported in CachyOS `7.3.8+`, `PerfOpt` leaves USB4 NHIs in `DMA-FQ`, requires care across `VFIO` unbind, `kexec` or `kdump` transitions, and makes `amd_iommu=off` counterproductive (breaking `amdxdna` NPU access, `s0i3`/`s2idle` suspend and USB4 DMA protection). A group type alone cannot verify [VFIO isolation](https://docs.kernel.org/driver-api/vfio.html) or an active [XDNA](https://docs.kernel.org/accel/amdxdna/amdnpu.html) workload.
-- For the PMF tables on pages 68–70, compare the [function numbers](https://github.com/torvalds/linux/blob/v7.4/drivers/platform/x86/amd/pmf/pmf.h), [heartbeat handling](https://github.com/torvalds/linux/blob/v7.4/drivers/platform/x86/amd/pmf/acpi.c) and [power profiles](https://github.com/torvalds/linux/blob/v7.4/drivers/platform/x86/amd/pmf/sps.c) with your installed kernel. A compiled field does not prove firmware implements a particular function.
+- Compare DMI product, board, BIOS, microcode and PCI Ethernet IDs (`00:02.1` LAN1 and `00:03.2` LAN2 on v2.2; [page 54](GTR9Pro_BIOS_Settings.pdf#page=54)). A loaded driver (`r8169`, `r8127` DKMS or `ixgbe`) never certifies branch eligibility, and v2.2 `GTRPR09` hosts should inspect rear USB4 `~20 Gbps` throughput caps under external NVMe load.
+- [AMDGPU sysfs counters](https://docs.kernel.org/gpu/amdgpu/driver-misc.html) expose `mem_info_{vram,vis_vram,gtt}_total` in bytes, while `ttm/parameters/pages_limit` caps dynamic 4 KiB pages (`GiB × 262,144`; [pages 31, 40](GTR9Pro_BIOS_Settings.pdf#page=40)). Summing VRAM and GTT overstates usable RAM; Linux `6.15+` deprecates `amdgpu.gttsize`, and Linux `7.0+` `amd-smi set --mem-carveout` requires VBIOS ATCS `0xA` plus IGP v2.3.
+- For concurrent ROCm and XDNA 2 workloads, apply `amdgpu.cwsr_enable=0` only when hitting `ROCm#5590` `gfx1151` MES preemption hangs, and note `ROCm/TheRock#8709` (`MC28` Data Fabric MCE hangs during simultaneous `gfx1151` + `amdxdna` NPU load on PMFW `< 10.100.8.0` unless `FCLK` is pinned to its top DPM state; [page 59](GTR9Pro_BIOS_Settings.pdf#page=59)).
+- [AMD’s RDNA 3.5 guide](https://rocm.docs.amd.com/en/latest/reference/system-optimization/rdna3-5.html) (ROCm 10.2.0) specifies Linux 6.18.4+ for `gfx1151` outside Ubuntu 24.04 HWE/OEM branches, covering prebuilt ROCm binaries alongside native packages in Arch Linux 2026.02.01, Fedora 43 and Ubuntu 26.04. On CachyOS, verify `uname -r`, `ttm/parameters/pages_limit`, the ROCm package source and runtime version independently.
+- In [Linux sleep states](https://docs.kernel.org/admin-guide/pm/sleep-states.html), `deep` indicates ACPI S3 suspend-to-RAM support, whereas `[s2idle] deep` selects modern S0ix suspend-to-idle. Inspect [systemd sleep targets](https://www.freedesktop.org/software/systemd/man/latest/systemd.special.html) and PCIe ASPM policy alongside `/sys/power/mem_sleep`; a [masked systemd unit](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html) blocks activation through that target path even when compiled ACPI firmware tables expose the hardware sleep state.
+- For [CPU idle](https://docs.kernel.org/admin-guide/pm/cpuidle.html), `disable=1` blocks a state on the inspected logical CPU. In Linux 7.4, the kernel [increments `usage`](https://github.com/torvalds/linux/blob/v7.4/drivers/cpuidle/cpuidle.c#L313) when the driver reports successful entry, estimates cumulative residency in `time` (microseconds), and increments [`rejected`](https://github.com/torvalds/linux/blob/v7.4/drivers/cpuidle/cpuidle.c#L352) whenever hardware or governor constraints reject the requested idle state across a steady two-read sampling window.
+- In the [IOMMU group sysfs ABI](https://github.com/torvalds/linux/blob/v7.4/Documentation/ABI/testing/sysfs-kernel-iommu_groups), `identity` bypasses DMA translation (with Linux 7.4+ and CachyOS `7.3.8+` `#1068` AMD `PerfOpt` bypassing `gfx1151` GPA-to-SPA walks while preserving IR/IW checks and keeping USB4 in `DMA-FQ`). Avoid `amd_iommu=off` (`amdxdna`, `s2idle` and USB4 hazard), and verify [VFIO](https://docs.kernel.org/driver-api/vfio.html) and [XDNA](https://docs.kernel.org/accel/amdxdna/amdnpu.html) separately.
+- For the AMD PMF tables on [pages 68–71](GTR9Pro_BIOS_Settings.pdf#page=68), cross-check [PMF function numbers](https://github.com/torvalds/linux/blob/v7.4/drivers/platform/x86/amd/pmf/pmf.h), [ACPI heartbeat handling](https://github.com/torvalds/linux/blob/v7.4/drivers/platform/x86/amd/pmf/acpi.c) and [Static Power Slider profiles](https://github.com/torvalds/linux/blob/v7.4/drivers/platform/x86/amd/pmf/sps.c) against your running kernel (`amd_pmf` module). A compiled HII Setup field alone never proves that active board ACPI tables implement that specific runtime telemetry or slider function.
 
 ### Compare two CPU0 readings
 
-Run this block on an otherwise steady system (tested with Fish 3.6+ through [Fish 4.10.0](https://fishshell.com/docs/current/language.html)). A missing path can mean that the kernel or driver does not expose the counter.
+Run this block on an otherwise steady system (tested with Fish 3.6+ through [Fish 4.10.1](https://fishshell.com/docs/current/language.html)). A missing path can mean that the kernel or driver does not expose the counter.
 
 ```fish
 for sample in 1 2
@@ -147,7 +148,7 @@ On 07 and 09, CBS suppresses Global C-state Control unless question 0x700B equal
 
 ### Vendor packages and ROMs
 
-On 26 December 2026 the [RTL8127 directory](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/) listed GTRPR05 as the original version alongside the three packages compared below. Open the individual folder to read **Last change** for the ZIP. The folders showed 11 December 2026 while the ZIP files retained their earlier dates.
+On 26 December 2026, the [RTL8127 directory](https://dr.bee-link.cn/?dir=uploads/GTR/GTR9-395/BIOS/GTR9-Version2--RTL8127-Ethernet/) listed GTRPR05 as the original version alongside the three packages compared below. Open the individual folder to read **Last change** for the ZIP. The folders showed 11 December 2026 while the ZIP files retained their earlier dates.
 
 The GTRPR07 and GTRPR09 archive names contain `WinFlash`, but their accompanying PDF filenames mention USB. Confirm the procedure with Beelink for the installed BIOS and exact board before choosing an update method.
 
@@ -178,7 +179,7 @@ Each extracted ROM in the comparison was 33,554,432 bytes. The tables give the a
 
 [UEFIExtract A77](https://github.com/LongSoft/UEFITool/releases/tag/A77) identified 17 matching driver GUIDs for the 1.11.1 extraction (upstream [UEFITool 0.40.0](https://github.com/LongSoft/UEFITool/releases/tag/0.40.0), released 21 December 2026, supersedes A77/A78, drops `NE` from release filenames and resolves empty-volume AMD PSP directory parser warnings). Each comparison used the extracted PE32 section body. [IFRExtractor-RS 1.6.1](https://github.com/LongSoft/IFRExtractor-RS/releases/tag/v1.6.1) decoded English forms with opcode bytes. Comparisons removed the tool header and line-leading instruction offsets and retained the actual opcodes and help text. The main RAID form uses package 0 with English string package 0. Both RAID executables were hashed.
 
-Between 1001C and 07, 13 of the 17 PE32 bodies match. Of the six principal non-RAID drivers only PMF and DASH are identical. Between 1001C and 09, 10 of the 17 bodies match. Both RAID bodies are identical across all three images. Under A77, UEFIExtract reported AMD PSP directory and checksum warnings. These comparisons establish the selected form contents and payload identity only. Whole-image validity and firmware authenticity remain unverified.
+Between 1001C and 07, 13 of the 17 PE32 bodies match. Of the six principal non-RAID drivers, only PMF and DASH are identical. Between 1001C and 09, 10 of the 17 bodies match. Both RAID bodies are identical across all three images. Under A77, UEFIExtract reported AMD PSP directory and checksum warnings. These comparisons establish the selected form contents and payload identity only. Whole-image validity and firmware authenticity remain unverified.
 
 The tables below compare the same eight drivers across all three images. Match the driver name and firmware revision before comparing digests.
 
@@ -223,15 +224,15 @@ The tables below compare the same eight drivers across all three images. Match t
 
 ## Verify the PDF
 
-Run these commands in fish from the folder containing the linearized PDF (`1.13.0`, ISO 14289-1 `PDF/UA-1`).
+Run these commands in Fish from the folder containing the linearized PDF (`1.14.0`, ISO 14289-1 `PDF/UA-1`).
 
 ```fish
-printf '%s  %s\n' 26e3ae8c62ee13be339e348633979380916e1edb44bf3848a131a95c2b76fb24 GTR9Pro_BIOS_Settings.pdf | sha256sum --check --strict -
+printf '%s  %s\n' 964c98b60ad78ae8db657487ead88865d3863c114996b8ee3167bc7afd565cc0 GTR9Pro_BIOS_Settings.pdf | sha256sum --check --strict -
 qpdf --check GTR9Pro_BIOS_Settings.pdf
 pdfinfo GTR9Pro_BIOS_Settings.pdf | grep -E '^(Title|Pages|Optimized|Tagged):'
 ```
 
-Expected output
+Expected output:
 
 ```text
 GTR9Pro_BIOS_Settings.pdf: OK
@@ -241,16 +242,16 @@ File is not encrypted
 File is linearized
 No syntax or stream encoding errors found; the file may still contain
 errors that qpdf cannot detect
-Title:           Beelink GTR9 Pro | UEFI BIOS Setup Reference 1.13.0
+Title:           Beelink GTR9 Pro | UEFI BIOS Setup Reference 1.14.0
 Tagged:          yes
 Pages:           100
 Optimized:       yes
 ```
 
-Page 98 uses fish, GNU utilities, pciutils, systemd and bootctl. The checksum verifies the PDF against this README. Obtain the expected digest through a trusted channel if you need independent assurance.
+Page 98 uses Fish, GNU utilities, pciutils, systemd and bootctl. The checksum verifies the PDF against this README. Obtain the expected digest through a trusted channel if you need independent assurance.
 
 ## License and attribution
 
-© 2026 Ryan Musante (`SPDX-License-Identifier: CC-BY-4.0`). Original documentation, editorial commentary and layout in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en); see [LICENSE](LICENSE) and Creative Commons guidance for [licensors](https://wiki.creativecommons.org/wiki/Considerations_for_licensors), [licensees](https://wiki.creativecommons.org/wiki/Considerations_for_licensees) and [trademark policies](https://creativecommons.org/policies/)).
+© 2026 Ryan Musante (`SPDX-License-Identifier: CC-BY-4.0`). Original documentation, editorial commentary and layout in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) ([legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en); see [LICENSE](LICENSE) and Creative Commons guidance for [licensors](https://wiki.creativecommons.org/Considerations_for_licensors), [licensees](https://wiki.creativecommons.org/Considerations_for_licensees) and [trademark policies](https://creativecommons.org/policies/)).
 
-This license does not grant rights in third-party firmware, vendor-owned setup strings, trademarks or other third-party materials, which remain subject to their own applicable rights and terms. No vendor endorsement is implied, and this reference is documentation rather than an authorization to modify firmware. Historical extraction baselines are archived in the [1.10.3 snapshot](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/a2280178c53c4e3e66c9a5034155dea067689d99) and [1.11.1 records](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/427d10061d1fd48dfbab573d04f07697d919a900); all release changes are documented in [CHANGELOG.md](CHANGELOG.md).
+This license does not grant rights in third-party firmware, vendor-owned setup strings, trademarks or other third-party materials, which remain subject to their own applicable rights and terms. No vendor endorsement is implied, and this reference is documentation rather than an authorization to modify firmware. Historical extraction baselines are archived in the [1.10.3 snapshot](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/a2280178c53c4e3e66c9a5034155dea067689d99) and [1.11.1 records](https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/427d10061d1fd48dfbab573d04f07697d919a900); all release changes are documented in [CHANGELOG.md](CHANGELOG.md). `GTR9Pro_BIOS_Settings.pdf` embeds static subsetted TrueType cuts of `Liberation Sans` (`Bold`, `Regular`) and `Liberation Mono`, distributed under the [SIL Open Font License 1.1](https://openfontlicense.org/).

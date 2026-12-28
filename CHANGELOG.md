@@ -6,6 +6,23 @@ The Beelink GTR9 Pro reference and the BIOS use separate version numbers. Histor
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-27
+
+### Added
+
+- Upgraded [page 1](GTR9Pro_BIOS_Settings.pdf#page=1) cover art into two bounded ISO 14289-1 `PDF/UA-1` `<Figure>` plates: a chamfered `Strix Halo` FP11 v2.2 MCM cutaway with wafer reticle micro-grid and concentric fiducials (`2× 8-core Zen 5` CCDs with `32 MB L3` each, dual-trace `GMI3` links, central `40-CU Radeon 8060S` `gfx1151` IOD with `2 MB L2` and `32 MB MALL`, `XDNA 2` NPU, `256-bit LPDDR5X-8000` PHY, perimeter BGA pads) and a dual-trace 7-node HII register backplane wired with seven tagged `/GoTo` chapter-launcher `<Link>` cards.
+- Added ten pure-vector WCAG 2.2 AAA + SC 1.4.11 architectural `<Figure>` schematics across open chapter and appendix canvases without altering pagination: `Figure 0.1` HII/IFR extraction pipeline ([page 4](GTR9Pro_BIOS_Settings.pdf#page=4)), `Figure 0.2` HII form-set row density and IFR scope reconciliation ([page 7](GTR9Pro_BIOS_Settings.pdf#page=7)), `Figure 1.1` `CPU Smart Fan1` PWM transfer curve and rear-jack `CLR CMOS` recovery ([page 19](GTR9Pro_BIOS_Settings.pdf#page=19)), `Figure 2.1` 128 GiB `UMA`/`TTM` memory map and `IOMMU PerfOpt` routing ([page 40](GTR9Pro_BIOS_Settings.pdf#page=40)), `Figure 3.1` v2.2 `RTL8127` (`00:02.1` / `00:03.2`) `$A26` reset topology vs. v1.0 `E610-XT2` ([page 54](GTR9Pro_BIOS_Settings.pdf#page=54)), `Figure 5.1` AMD PMF `APTS` 16-state NVRAM mirror map ([page 71](GTR9Pro_BIOS_Settings.pdf#page=71)), `Figure 6.1` 8-driver `PE32` evolution matrix ([page 72](GTR9Pro_BIOS_Settings.pdf#page=72)), `Figure 7.1` dual-NVMe storage and pre-boot key recovery ([page 76](GTR9Pro_BIOS_Settings.pdf#page=76)), `Figure E.1` hex form-ID namespace map ([page 84](GTR9Pro_BIOS_Settings.pdf#page=84)) and `Figure I.1` pre-boot fault triage matrix ([page 100](GTR9Pro_BIOS_Settings.pdf#page=100)).
+- Added a unified 7-chapter semantic visual navigation system (`/Artifact` tagged, `>= 8.1:1` AAA text and `>= 3.5:1` SC 1.4.11 border contrast) comprising [page 3](GTR9Pro_BIOS_Settings.pdf#page=3) TOC color swatches, vertical chapter-opener pillars and accented divider rules ([pages 8, 20, 41, 55, 67, 72, 73](GTR9Pro_BIOS_Settings.pdf#page=8)), stepped outer-margin thumb-index tabs across all 69 catalog pages ([pages 8–76](GTR9Pro_BIOS_Settings.pdf#page=8)), and `SIL Open Font License 1.1` attribution for embedded `Liberation Sans` and `Liberation Mono` subsets in [README.md](README.md).
+- Added practitioner operational safeguards in [README.md](README.md) and [GTR9Pro_BIOS_Settings.pdf](GTR9Pro_BIOS_Settings.pdf) covering rear 3.5 mm audio-jack `CLR CMOS` pinhole recovery, primary (`00:02.1`) and secondary (`00:03.2`) `RTL8127` root-port topology alongside `r8169` (`6.18` / `6.17.11` suspend fix, `7.4` MSI-X RSS) and `r8127` DKMS `D3hot` checks, the 4 KiB `ttm.pages_limit` formula (`GiB × 262,144`), `CachyOS` `7.3.8+` `#1068` `IOMMU PerfOpt` tracking, a clickable `Linux · cpuidle.c (v7.4)` `#L313`/`#L352` row on [page 80](GTR9Pro_BIOS_Settings.pdf#page=80), visible `Ryan Musante` authorship on [pages 2](GTR9Pro_BIOS_Settings.pdf#page=2) and [79](GTR9Pro_BIOS_Settings.pdf#page=79), and Catalog `/PageLabels` (`1–100`).
+
+### Changed
+
+- Rebalanced vertical heading clearance and added `#07565A` left accent rails with `#738492` SC 1.4.11 borders across all five Fish `<Code>` blocks on [page 98](GTR9Pro_BIOS_Settings.pdf#page=98), synchronized [page 98](GTR9Pro_BIOS_Settings.pdf#page=98) captions (`r8169 6.18 / 6.17.11+`, `CachyOS 7.3.8+` `PerfOpt`, `amd_iommu=off`, `GiB × 262,144`, `Linux 6.15+`), equalized peer table-row and bullet prose density across [README.md](README.md), standardized `Fish` prose casing across [pages 3, 80, 98](GTR9Pro_BIOS_Settings.pdf#page=3) and [README.md](README.md), and updated the linearized `PDF 1.7` SHA-256 digest.
+
+### Fixed
+
+- Wrapped all twelve PDF `<Figure>` bounding boxes in ISO 32000-1 / ISO 14289-1 Layout attribute dictionaries (`/A << /O /Layout /BBox [...] >>`), populated XMP `dc:subject`, set `/F 4` (`Print`) across all `1,839` `/Link` annotations, darkened `171` `#D5D9DF` table-top hairline frames to `#738492` (`>= 3.53:1` SC 1.4.11), corrected `amdgpu.gttsize` deprecation to Linux `6.15+` on [pages 31, 40, 98](GTR9Pro_BIOS_Settings.pdf#page=31) and [README.md](README.md), aligned [page 4](GTR9Pro_BIOS_Settings.pdf#page=4) `Memory timing` link text and `<Link>` metadata with its `Tcl Ctrl` [page 23](GTR9Pro_BIOS_Settings.pdf#page=23) target, normalized four straight editorial apostrophes (`controller’s`) on [page 58](GTR9Pro_BIOS_Settings.pdf#page=58), updated redirecting Creative Commons wiki links to canonical URLs, pinned `[1.13.0]` to `b371e772a89245dfcc54bef5e1958848ed281415` and added the missing blank line before footer link definitions.
+
 ## [1.13.0] - 2026-12-27
 
 ### Added
@@ -641,8 +658,10 @@ The [21 June account](https://github.com/ryanmusante/gtr9-pro-bios-reference/blo
 ### Added
 
 - Published the first catalog of 1,134 settings in 167 forms across five form sets from `GTRPR05.rom`.
-[Unreleased]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/12fa94192a91631a5bc7a86ef6da972d89278749...HEAD
-[1.13.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/12fa94192a91631a5bc7a86ef6da972d89278749...main
+
+[Unreleased]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/b371e772a89245dfcc54bef5e1958848ed281415...HEAD
+[1.14.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/b371e772a89245dfcc54bef5e1958848ed281415...HEAD
+[1.13.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/12fa94192a91631a5bc7a86ef6da972d89278749...b371e772a89245dfcc54bef5e1958848ed281415
 [1.12.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/a5ca3248d90cd3f332f8d6f4646748b1559bb2de...12fa94192a91631a5bc7a86ef6da972d89278749
 [1.11.3]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/427d10061d1fd48dfbab573d04f07697d919a900...a5ca3248d90cd3f332f8d6f4646748b1559bb2de
 [1.11.1]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/a2280178c53c4e3e66c9a5034155dea067689d99...427d10061d1fd48dfbab573d04f07697d919a900
