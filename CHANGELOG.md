@@ -4,7 +4,104 @@ All notable changes to this project are documented in this file.
 This changelog follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
 The Beelink GTR9 Pro reference and the BIOS use separate version numbers. Historical `-r1` and `-r2` suffixes denote post-hoc archive disambiguation rather than SemVer pre-releases.
 
+Versions 1.14.1 through 1.14.6 are local archive revisions. The Unreleased link compares the public repository with its 1.14.0 snapshot.
+
 ## [Unreleased]
+
+## 1.14.6 - 2026-12-29
+
+### Fixed
+
+- Kept words separated across wrapped lines in the accessible text. Preserved the spoken default and recommendation labels. Named all 26 command lines for assistive technology. Added dividers to the recommendation chart for grayscale printing. Clarified the reading order of both columns in the form and setting indexes.
+- Corrected the [IOMMU filter](GTR9Pro_BIOS_Settings.pdf#page=98) for kernel whitespace byte `0xA0`. The filter now excludes arguments containing controls, non-ASCII bytes or spaces. Restored the redaction warning. Clarified how to interpret Secure Boot modes, CPU idle flags and counter resets.
+- Distinguished automatic startup duty from the manual fan example, corrected the [fan default heading](GTR9Pro_BIOS_Settings.pdf#page=81) and identified the hidden system-fan changes in GTRPR09. Qualified the historical STAPM selections and the [function 9 slider mapping](GTR9Pro_BIOS_Settings.pdf#page=71).
+- Clarified when controls are hidden, disabled or shared across declarations in Aptio, CBS, PBS, AMD Overclocking and PMF. Distinguished firmware display formats, bounds and help text from measured hardware behavior.
+- Corrected the scope of [DASH and ASF fields](GTR9Pro_BIOS_Settings.pdf#page=72), array creation and disk selection conditions. Flagged misleading bulk selection help in [Delete Array](GTR9Pro_BIOS_Settings.pdf#page=75).
+
+### Added
+
+- Compared [four Intel E610 packages](README.md#intel-e610-packages) and [two PRO 495 packages](README.md#ryzen-ai-max-pro-495-packages). Documented the second Network Stack declaration and the different UMA defaults. Retained GTRPRPI1001C as the source of all 918 printed settings.
+- Added read-only [CPU, storage and link checks](README.md#check-cpu-storage-and-links) and a [systemd activity check](README.md#check-sleep-target-activity). Distinguished the dashboard’s temporary-mask handling from the verifier’s persistence check.
+- Reconciled the [companion documentation](README.md#companion-repositories) with the firmware records. Updated the [verification scope](README.md#verification-scope) and [PDF digest](README.md#verify-the-pdf).
+
+## 1.14.5 - 2026-12-28
+
+### Fixed
+
+- Corrected the [Save & Exit count](GTR9Pro_BIOS_Settings.pdf#page=77). The 91 inputs are disabled numeric fields. Boot Override uses a reference. Reconciled all 1,819 declarations with the printed rows and omitted forms.
+- Scoped the [Fish loops](GTR9Pro_BIOS_Settings.pdf#page=98) so they preserve existing variables. Selected only the five profile sleep targets and kept `masked-runtime` readable on narrow terminals.
+- Kept both `STT_SKIN_TEMPERATURE_LIMIT` identifiers searchable in the [settings table](GTR9Pro_BIOS_Settings.pdf#page=37). Matched six default markers and the legend to the other markers.
+- Included GTRPR05 in the automatic flash warning and the package digest reference on [pages 78–79](GTR9Pro_BIOS_Settings.pdf#page=78).
+
+### Added
+
+- Documented [menu dependencies](README.md#why-a-control-may-be-unavailable), the internal fan default selector, the PCI setup warning and the GTRPR09 power button question reassignment. Identified the PRO 495 graphics variant and distinguished firmware help from the marked defaults for Aggressor Channel, Audio IOs and Pluton UART.
+- Clarified the [companion profiles](README.md#companion-repositories), including the STAPM label and code mismatch, mask persistence and kernel parameter handling.
+- Expanded the descriptions of figures 2.1 and 6.1 with memory accounting guidance and driver row counts. The catalog retains 918 rows and the same defaults and recommendation categories.
+
+## 1.14.4 - 2026-12-28
+
+### Fixed
+
+- Repaired [page 98](GTR9Pro_BIOS_Settings.pdf#page=98) parsing of quoted, multiline arguments. Kept IOMMU members visible when a domain type cannot be read. Requested the C locale for bootctl and moved the shared TTM reading outside the GPU loop.
+- Distinguished CPU idle governor selection from hardware behavior and identified the state charged for a failed entry. Expanded the Linux source ranges for timer fallback and PerfOpt eligibility.
+- Clarified Combo CBS, SCPC, GPU translation, thermal and anti-rollback conditions. Distinguished the XHCI4 label from a USB4 port map and the two RAID disk selection paths.
+- Replaced two unavailable manual links, targeted four cross-references at the relevant sections, adjusted spacing on five pages and expanded three figure descriptions. Rejoined 26 split table rows and 63 paragraph continuations in the PDF tags.
+
+### Added
+
+- Checked the three primary images against fresh extractions. Documented the 16 additional GTRPR09 declarations, the separate [GTRPR05 comparison](README.md#historical-comparison-with-gtrpr05) and the automatic flash warning. The 918 catalog rows retain their prompts, options, default markers and recommendation categories.
+- Added the system page size and GTT usage to the Linux checks. Updated the [verification scope](README.md#verification-scope) and [PDF checksum](README.md#verify-the-pdf).
+
+## 1.14.3 - 2026-12-28
+
+### Fixed
+
+- Corrected the [page 98](GTR9Pro_BIOS_Settings.pdf#page=98) filter for quoted arguments, whitespace, the init separator, both AMD IOMMU spellings and `iommu.strict`. Preserved the boot loader and stub headings when systemd colors are forced.
+- Linked the PerfOpt eligibility test separately from the optional enable step. Distinguished GTT capacity from usage, labeled binary units in Figure 2.1 and explained the repeated TTM value on multi-GPU systems.
+- Distinguished ECO Mode from the System Configuration selector on page 34. Qualified fan hysteresis advice and clarified CPU idle, AVX-512, watchdog and sleep instructions.
+- Added Windows TPM clearing guidance and BitLocker update precautions. Clarified when to keep the installed storage setting.
+- Gave 1,256 index entries explicit page labels. The other 34 already identify the page and occurrence. Clarified the spoken distinction between firmware options, standard defaults and all 918 recommendations.
+- Expanded the clickable area of all 400 footer links. Improved navigation labels and figure descriptions, restored details in the Global C-state link and identified row headers on pages 99 and 100.
+- Restored the original inline example in the 1.12.0 history. Clarified the difference between the systemd STATE and PRESET columns.
+- Updated the [verification scope](README.md#verification-scope) and [PDF checksum](README.md#verify-the-pdf). Firmware labels, option codes, marked defaults, recommendation categories and page numbers are unchanged.
+
+## 1.14.2 - 2026-12-28
+
+### Fixed
+
+- Corrected the PBS example on pages 54 and 97. Question `0x94` changes from a touchpad address to a SoundWire selector. The shifted IDs include non-audio controls.
+- Distinguished 130 forms with printed settings from 56 additional indexed forms and 16 omitted forms. Figure 0.1 identifies the eight drivers on page 72 as a subset of 17 compared drivers.
+- Added the Setup key and fan menu path. Clarified the order of fan startup checks and distinguished two separate thermal controls.
+- Repaired the low-contrast TPM recovery warning on page 9. Clarified the active TPM provider, Secure Boot policy, fuse values, ASF startup timers and NVMe cache settings.
+- Corrected the description of the TTM page threshold and qualified the ROCm compatibility guidance. Page 98 now lists IOMMU group members and distinguishes boot loader and stub names.
+- Distinguished USB controllers from ports, separated UART enablement from legacy address selection, and clarified fallback boot classes and the discrete GPU switch.
+- Distinguished voltage and timing sweep codes and clarified sustained and peak current limits on the SOC and SR rails.
+- Clarified AMD RAID support for internal drives, Thunderbolt exclusions and cache settings. Added checks for array size, visibility and power protection.
+- Reflowed four line-end hyphens on pages 58, 69 and 70 so copied text preserves the original words. Matched the content stream order to the tag order for all 100 pages.
+- Updated 25 navigation targets, including links to individual controls. Repaired outdated source descriptions in the PDF tags and annotation text.
+- Aligned the order of figures, source rows and keyboard links with their position on the page. Tagged 13 additional tables with headers and gave each of the 26 Fish command lines its own code tag.
+- Updated the [verification notes](README.md#verification-scope) and the [PDF digest](README.md#verify-the-pdf). All 918 rows retain their setting names, options and recommendation categories.
+
+## 1.14.1 - 2026-12-28
+
+### Fixed
+
+- Corrected the indexed form counts in Figures 0.2 and E.1 and the ranges in Figure E.1. Pages 7 and 84 now use the 186 indexed forms. AMD Overclocking and RAID share IDs `0x100` and `0x110`.
+- Distinguished all 1,819 input declarations from the 984 that map to 918 catalog rows. Corrected the description of the 16 omitted forms. Four of them contain input declarations.
+- Restored UEFIExtract A77 as the extraction tool on page 4. Corrected the attribution of FIPS ROM to AMD PBS, the 90 repeated PMF fields and the RAID driver labels on page 72.
+- Corrected the 15 USB notes on page 32 and clarified SEV, GPIO, graphics memory, curve controls and PMF behavior. Preserved the compiled prompts and option codes.
+- Replaced the interpolated fan curve with documented thresholds and both conditional startup values. Removed the unconfirmed audio-jack reset procedure and distinguished CMOS, Secure Boot and TPM actions on page 100.
+- Removed unsupported claims about fixed Ethernet addresses, the cause of a missing controller, USB4 throughput, guaranteed memory allocations, a required firmware threshold and automatic IOMMU policy.
+- Corrected the Linux v7.4 CPU idle link to cover lines 307 and 338. Limited the page 98 output to selected boot fields and distinguished byte totals from a page limit.
+
+### Changed
+
+- Redrew the 12 vector figures and updated their alternative descriptions. Removed duplicate chapter labels on the cover and inset the chapter markers. Kept the original pagination and navigation.
+- Matched the [companion project versions](README.md#companion-repositories) to dated snapshots. Pinned the 1.14.0 comparison and distinguished the two historical 1.3.6 records.
+- Updated the [verification instructions](README.md#verify-the-pdf) and PDF digest. The [verification scope](README.md#verification-scope) records the limits of the archive, command and accessibility checks.
+
+Earlier entries describe their respective releases. Use the corrected instructions in the current PDF and README when working on hardware.
 
 ## [1.14.0] - 2026-12-27
 
@@ -659,8 +756,8 @@ The [21 June account](https://github.com/ryanmusante/gtr9-pro-bios-reference/blo
 
 - Published the first catalog of 1,134 settings in 167 forms across five form sets from `GTRPR05.rom`.
 
-[Unreleased]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/b371e772a89245dfcc54bef5e1958848ed281415...HEAD
-[1.14.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/b371e772a89245dfcc54bef5e1958848ed281415...HEAD
+[Unreleased]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/d8aed5cf553e49c7b742979f107043b0f0a1e875...HEAD
+[1.14.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/b371e772a89245dfcc54bef5e1958848ed281415...d8aed5cf553e49c7b742979f107043b0f0a1e875
 [1.13.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/12fa94192a91631a5bc7a86ef6da972d89278749...b371e772a89245dfcc54bef5e1958848ed281415
 [1.12.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/a5ca3248d90cd3f332f8d6f4646748b1559bb2de...12fa94192a91631a5bc7a86ef6da972d89278749
 [1.11.3]: https://github.com/ryanmusante/gtr9-pro-bios-reference/compare/427d10061d1fd48dfbab573d04f07697d919a900...a5ca3248d90cd3f332f8d6f4646748b1559bb2de
@@ -669,5 +766,5 @@ The [21 June account](https://github.com/ryanmusante/gtr9-pro-bios-reference/blo
 [1.5.2]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/9ceb8610b33700a6469f8efa958c21e28e15d5f6
 [1.4.1]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/4b08eb837814da1661641e9c7e0375eb9d152381
 [1.4.0]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/c6072f9c7b7ba31555f25f795303dfe8a29ee24c
-[1.3.6]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/cd16834e9007bd5b40cfb3b8d7385dae6405708f
-[1.3.6-r1]: https://github.com/ryanmusante/gtr9-pro-bios-reference/tree/89b2f5f5d9cefc73f337acf76c0d2684109df397
+[1.3.6]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/cd16834e9007bd5b40cfb3b8d7385dae6405708f/CHANGELOG.md#L14-L17
+[1.3.6-r1]: https://github.com/ryanmusante/gtr9-pro-bios-reference/blob/89b2f5f5d9cefc73f337acf76c0d2684109df397/CHANGELOG.md#L3-L30
